@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SANESP - SISA v5.7</title>
+  <title>SANESP - SISA v5.9</title>
   <style>
     :root {
       --bg-desktop: #bcbcbc;
@@ -1072,12 +1072,12 @@
     <div class="title-bar">
       <div class="title-bar-left">
         <span class="win-badge">JAVA / SISA</span>
-        <span>SANESP - SISA v5.7 (Sistema Integrado de Saneamento)</span>
+        <span>SANESP - SISA v5.9 (Sistema Integrado de Saneamento)</span>
       </div>
       <div class="win-controls">
         <span title="Minimizar">_</span>
         <span title="Maximizar">□</span>
-        <span title="Fechar" onclick="showModal('Aviso do Sistema', 'Para encerrar a sessão local do SISA v5.7 • Edição Local, utilize o menu Arquivo ou feche a aba do navegador.')">×</span>
+        <span title="Fechar" onclick="showModal('Aviso do Sistema', 'Para encerrar a sessão local do SISA v5.9 • Edição Local, utilize o menu Arquivo ou feche a aba do navegador.')">×</span>
       </div>
     </div>
 
@@ -1149,8 +1149,9 @@
       <div class="menu-item" data-menu="ajuda">
         <button class="menu-btn" type="button">Ajuda</button>
         <div class="dropdown">
-          <button type="button" onclick="showManualModal(); closeMenus();"><span>Manual Rápido SISA v5.7 • Edição Local</span><span class="menu-shortcut">F1</span></button>
+          <button type="button" onclick="showManualModal(); closeMenus();"><span>Manual Rápido SISA v5.9 • Edição Local</span><span class="menu-shortcut">F1</span></button>
           <button type="button" onclick="showAboutModal(); closeMenus();"><span>Sobre o Sistema</span></button>
+          <button type="button" onclick="showRecentSisaErrors(); closeMenus();"><span>Erros recentes do sistema</span></button>
         </div>
       </div>
     </div>
@@ -1203,7 +1204,7 @@
           <div class="side-box-title">Responsável pelo Relacionamento</div>
           <div class="side-stat"><span>Responsável:</span><strong>OP_RELAC04</strong></div>
           <div class="side-stat"><span>Unidade:</span><strong>URM-CENTRO</strong></div>
-          <div class="side-stat"><span>Versão:</span><strong>SISA v5.7</strong></div>
+          <div class="side-stat"><span>Versão:</span><strong>SISA v5.9</strong></div>
         </div>
 
         <div class="side-box">
@@ -1895,7 +1896,7 @@
     <!-- Barra de Status -->
     <footer class="status-bar">
       <div>
-        <span class="status-cell" id="statusMessage">Pronto — SISA v5.7 operacional (Relacionamento com Clientes).</span>
+        <span class="status-cell" id="statusMessage">Pronto — SISA v5.9 operacional (Relacionamento com Clientes).</span>
         <span class="status-cell" id="statusSelection">Nenhuma linha selecionada.</span>
       </div>
       <div>
@@ -1996,11 +1997,9 @@
         return true;
       } catch (err) {
         console.error("Falha ao gravar no armazenamento local", err);
-        if (document.getElementById("modalBackdrop")) {
-          showModal("Falha ao salvar", "O navegador não conseguiu gravar os dados. Exporte um backup, libere espaço ou use outro navegador antes de continuar.");
-        } else {
-          alert("O navegador não conseguiu gravar os dados do SISA. Verifique o espaço disponível.");
-        }
+        const storageError = new Error("O navegador não conseguiu gravar os dados locais. Confira o espaço disponível e faça um backup antes de repetir a operação.");
+        storageError.name = "Falha de armazenamento";
+        reportSisaError(storageError, "Armazenamento local");
         return false;
       }
     }
@@ -3618,12 +3617,12 @@
         `,
         [
           {
-            label: "📅 Confirmar data/horário e Gerar OS",
+            label: "💾 Salvar e agendar instalação / gerar OS",
             className: "btn btn-primary",
             onClick: confirmAgendamentoInstalacaoHidrometro
           },
           {
-            label: "Criar OS aberta — agendar depois",
+            label: "💾 Salvar OS aberta — agendar depois",
             className: "btn",
             onClick: () => confirmAgendamentoInstalacaoHidrometro({ deferSchedule: true })
           }
@@ -3867,7 +3866,7 @@
         `,
         [
           {
-            label: isAgua ? "💧 Registrar Ligação de Água" : "🚰 Registrar Ligação de Esgoto",
+            label: isAgua ? "💾 Salvar solicitação de ligação de Água" : "💾 Salvar solicitação de ligação de Esgoto",
             className: "btn btn-primary",
             onClick: () => {
               const protocolo = document.getElementById("solLigProtocolo").value.trim() || prot;
@@ -3974,7 +3973,7 @@
         `,
         [
           {
-            label: "✅ Confirmar Transferência",
+            label: "💾 Salvar transferência de responsabilidade",
             className: "btn btn-primary",
             onClick: () => {
               const mat = document.getElementById("respMatricula").value;
@@ -4063,10 +4062,11 @@
           <div class="field">
             <label for="relAcao">Efetivação</label>
             <select id="relAcao">
-              <option value="Ativar e Gerar OS">Ativar Ligação e Gerar OS de Campo</option>
-              <option value="Apenas Gerar OS">Apenas Gerar OS de Religação</option>
+              <option value="Ativar após execução">Solicitar ativação após execução e conclusão da OS</option>
+              <option value="Apenas OS">Gerar OS sem alterar a situação da matrícula</option>
             </select>
           </div>
+          <div class="field" style="grid-column: span 2;color:#875e16;font-size:11px;">A situação da matrícula só muda após a equipe executar e concluir a OS. Se escolher “Gerar OS sem alterar”, a matrícula continuará com a situação atual.</div>
           <div class="field" style="grid-column: span 2;">
             <label for="relMotivo">Comprovante / Observação</label>
             <input type="text" id="relMotivo" placeholder="Ex: Regularização de débito, pedido do titular..." />
@@ -4075,7 +4075,7 @@
         `,
         [
           {
-            label: "🔌 Confirmar Religação de Água",
+            label: "💾 Salvar pedido de religação e gerar OS",
             className: "btn btn-success",
             onClick: () => {
               const mat = document.getElementById("relMatricula").value;
@@ -4109,7 +4109,8 @@
                 contatoLocal: records[idx].titular,
                 dataExecucao: "",
                 materiais: "1x Lacre de segurança",
-                descricao: motivo
+                descricao: motivo,
+                ativarLigacaoAoConcluir: acao === "Ativar após execução"
               });
               saveOsRecords(osList);
 
@@ -4122,7 +4123,7 @@
                 equipe,
                 status: `OS Aberta (${osNum}) — situação permanece ${sitAnterior} até execução`,
                 dataHora: new Date().toLocaleString("pt-BR").slice(0, 16),
-                detalhes: motivo
+                detalhes: `${motivo} • ${acao === "Ativar após execução" ? "Ativar matrícula após conclusão da OS" : "Manter situação atual mesmo após concluir a OS"}`
               });
 
               selectedMatricula = mat;
@@ -4173,7 +4174,7 @@
         `,
         [
           {
-            label: "⛔ Registrar Corte / Suspensão",
+            label: "💾 Salvar pedido de corte / suspensão",
             className: "btn btn-danger",
             onClick: () => {
               const mat = document.getElementById("corteMatricula").value;
@@ -4735,7 +4736,7 @@
         `,
         [
           {
-            label: "✅ Confirmar Alteração de Titularidade",
+            label: "💾 Salvar pedido de alteração de titularidade",
             className: "btn btn-primary",
             onClick: () => {
               const mat = document.getElementById("titMatricula").value;
@@ -4840,7 +4841,7 @@
         `,
         [
           {
-            label: "✅ Confirmar Alteração de Endereço",
+            label: "💾 Salvar alteração de endereço",
             className: "btn btn-primary",
             onClick: () => {
               const mat = document.getElementById("endMatricula").value;
@@ -6419,6 +6420,9 @@
       if (existingIdx >= 0 && osList[existingIdx].dadosTitularidade) osItem.dadosTitularidade = osList[existingIdx].dadosTitularidade;
       if (existingIdx >= 0 && osList[existingIdx].prazoAtendimento) osItem.prazoAtendimento = osList[existingIdx].prazoAtendimento;
       if (existingIdx >= 0) {
+        if (Object.prototype.hasOwnProperty.call(osList[existingIdx], "ativarLigacaoAoConcluir")) {
+          osItem.ativarLigacaoAoConcluir = osList[existingIdx].ativarLigacaoAoConcluir;
+        }
         osItem.clienteId ||= osList[existingIdx].clienteId || null;
         osItem.numeroHidrometroProgramado = osList[existingIdx].numeroHidrometroProgramado || "";
       }
@@ -6455,7 +6459,7 @@
           const oldSituation = records[recIdx].situacao;
           let newSituation = null;
           if (/corte e suspensão/i.test(osItem.tipo)) newSituation = /suspens/i.test(osItem.descricao || "") ? "Suspenso" : "Cortado";
-          else if (/religação/i.test(osItem.tipo)) newSituation = "Ativo";
+          else if (/religação/i.test(osItem.tipo) && osItem.ativarLigacaoAoConcluir !== false) newSituation = "Ativo";
           else if (/solicitação de ligação de água/i.test(osItem.tipo)) newSituation = "Em Implantação";
           if (newSituation) records[recIdx].situacao = newSituation;
           if (/instalação de hidrômetro/i.test(osItem.tipo)) {
@@ -6710,7 +6714,7 @@
 
       showModal(
         "Tabela de Faixas Tarifárias Ativas (m³ e R$/m³)",
-        `<p>Valores atualmente configurados no SISA v5.7 • Edição Local para o cálculo da prévia de fatura:</p>${catSections}`
+        `<p>Valores atualmente configurados no SISA v5.9 • Edição Local para o cálculo da prévia de fatura:</p>${catSections}`
       );
     }
 
@@ -6728,7 +6732,7 @@
       const totalDeb = debList.filter((d) => d.status !== "Pago").reduce((a, b) => a + (Number(b.valor) || 0), 0);
 
       showModal(
-        "Resumo Operacional da Base Local (SISA v5.7 • Edição Local)",
+        "Resumo Operacional da Base Local (SISA v5.9 • Edição Local)",
         `
         <p><strong>Clientes Cadastrados:</strong> ${cliList.length}</p>
         <p><strong>Imóveis / Unidades Consumidoras:</strong> ${ligacoes.length} (${totalEcon} economias totais)</p>
@@ -6759,7 +6763,7 @@
       showModal(
         "Sobre o Sistema — SANESP - SISA v4.3",
         `
-        <p><strong>SANESP - SISA v5.7 (Sistema Integrado de Saneamento)</strong></p>
+        <p><strong>SANESP - SISA v5.9 (Sistema Integrado de Saneamento)</strong></p>
         <p>Módulo integrado de Relacionamento com Clientes, Cadastro de Clientes, Imóveis/UCs, Agendamento Automático de Instalação de Hidrômetro, Faturamento Simulado e Ordens de Serviço.</p>
         <p>Persistência local via <code>localStorage</code>, neste navegador e perfil. Não há sincronização nem controle multiusuário. Faça backups JSON frequentes.</p>
         `
@@ -6768,7 +6772,7 @@
 
     function exportJSON() {
       const payload = {
-        sistema: "SANESP - SISA v5.7",
+        sistema: "SANESP - SISA v5.9",
         exportadoEm: new Date().toISOString(),
         clientes: loadClientes(),
         ligacoes: loadRecords(),
@@ -6795,7 +6799,7 @@
 
     function validateBackup(parsed) {
       const arrays = ["clientes", "ligacoes", "ordensServico", "solicitacoes", "debitos", "alteracoes"];
-      if (!parsed || typeof parsed !== "object" || !["SANESP - SISA v4.3", "SANESP - SISA v5.3", "SANESP - SISA v5.6", "SANESP - SISA v5.7"].includes(parsed.sistema)) return "O arquivo não identifica um backup compatível do SISA.";
+      if (!parsed || typeof parsed !== "object" || !["SANESP - SISA v4.3", "SANESP - SISA v5.3", "SANESP - SISA v5.6", "SANESP - SISA v5.7", "SANESP - SISA v5.8", "SANESP - SISA v5.9"].includes(parsed.sistema)) return "O arquivo não identifica um backup compatível do SISA.";
       for (const key of arrays) if (!Array.isArray(parsed[key])) return `O backup não contém a lista obrigatória: ${key}.`;
       if (!parsed.tariffs || typeof parsed.tariffs !== "object" || Array.isArray(parsed.tariffs)) return "O backup não contém configurações tarifárias válidas.";
       const unique = (list, key, label) => {
@@ -7033,7 +7037,7 @@
       else if (!event.shiftKey && document.activeElement === focusable[focusable.length - 1]) { event.preventDefault(); focusable[0].focus(); }
     });
 
-    function printHtmlContent(html, docTitle = "Impressão SISA v5.7 • Edição Local") {
+    function printHtmlContent(html, docTitle = "Impressão SISA v5.9 • Edição Local") {
       const container = document.getElementById("printFichaContainer");
       const prevTitle = document.title;
       container.innerHTML = html;
@@ -7101,6 +7105,172 @@
       document.getElementById("statusClock").textContent = new Date().toLocaleString("pt-BR");
     }
 
+    const SISA_ERROR_LOG_KEY = "sanesp_sisa_error_log_v1";
+
+    function readSisaErrorLog() {
+      try {
+        const value = JSON.parse(localStorage.getItem(SISA_ERROR_LOG_KEY) || "[]");
+        return Array.isArray(value) ? value : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function writeSisaErrorLog(entry) {
+      try {
+        const items = readSisaErrorLog();
+        items.unshift(entry);
+        localStorage.setItem(SISA_ERROR_LOG_KEY, JSON.stringify(items.slice(0, 50)));
+      } catch (storageErr) {
+        console.warn("Não foi possível registrar o erro no armazenamento local.", storageErr);
+      }
+    }
+
+    function getSisaErrorContext() {
+      const modalOpen = document.getElementById("modalBackdrop")?.classList.contains("open");
+      const modalTitle = modalOpen ? document.getElementById("modalTitle")?.textContent?.trim() : "";
+      const activePanel = document.querySelector(".tab-panel.active");
+      const screen = modalTitle || activePanel?.getAttribute("aria-label") || activePanel?.id || "Tela principal";
+      const actionIsRecent = window.__sisaLastActionAt && Date.now() - window.__sisaLastActionAt < 60000;
+      const action = actionIsRecent ? window.__sisaLastActionLabel : "Ação não identificada";
+      return { screen: String(screen || "Tela principal").slice(0, 120), action: String(action || "Ação não identificada").slice(0, 120) };
+    }
+
+    function getSisaErrorUi() {
+      let overlay = document.getElementById("sisaSystemErrorOverlay");
+      if (overlay) return overlay;
+      overlay = document.createElement("div");
+      overlay.id = "sisaSystemErrorOverlay";
+      overlay.setAttribute("role", "alertdialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-labelledby", "sisaSystemErrorTitle");
+      overlay.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(9,25,39,.72);display:none;align-items:center;justify-content:center;padding:16px;";
+      const panel = document.createElement("div");
+      panel.style.cssText = "box-sizing:border-box;width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border:2px solid #b42318;border-radius:10px;box-shadow:0 18px 60px rgba(0,0,0,.35);padding:22px;color:#1f2933;font-family:Arial,sans-serif;";
+      const title = document.createElement("h2");
+      title.id = "sisaSystemErrorTitle";
+      title.style.cssText = "margin:0 0 12px;color:#a51d16;font-size:20px;";
+      const summary = document.createElement("p");
+      summary.id = "sisaSystemErrorSummary";
+      summary.style.cssText = "margin:0 0 12px;line-height:1.5;";
+      const details = document.createElement("pre");
+      details.id = "sisaSystemErrorDetails";
+      details.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f8;border:1px solid #d7dde3;border-radius:6px;padding:12px;font:13px/1.5 Arial,sans-serif;margin:0 0 14px;";
+      const caution = document.createElement("p");
+      caution.id = "sisaSystemErrorCaution";
+      caution.style.cssText = "margin:0 0 16px;color:#6b4d00;font-size:13px;line-height:1.45;";
+      const actions = document.createElement("div");
+      actions.style.cssText = "display:flex;justify-content:flex-end;gap:8px;";
+      const close = document.createElement("button");
+      close.type = "button";
+      close.textContent = "Fechar aviso";
+      close.className = "btn btn-primary";
+      close.style.cssText = "padding:9px 16px;border:0;border-radius:5px;background:#315f91;color:#fff;font-weight:700;cursor:pointer;";
+      close.addEventListener("click", closeSisaErrorDialog);
+      actions.appendChild(close);
+      panel.append(title, summary, details, caution, actions);
+      overlay.appendChild(panel);
+      document.body.appendChild(overlay);
+      return overlay;
+    }
+
+    function closeSisaErrorDialog() {
+      const overlay = document.getElementById("sisaSystemErrorOverlay");
+      if (overlay) overlay.style.display = "none";
+      window.__sisaErrorDialogOpen = false;
+      window.setTimeout(showNextSisaError, 0);
+    }
+
+    function showNextSisaError() {
+      if (window.__sisaErrorDialogOpen || !Array.isArray(window.__sisaErrorQueue) || !window.__sisaErrorQueue.length) return;
+      const entry = window.__sisaErrorQueue.shift();
+      const overlay = getSisaErrorUi();
+      overlay.querySelector("#sisaSystemErrorTitle").textContent = `Erro inesperado — ${entry.code}`;
+      overlay.querySelector("#sisaSystemErrorSummary").textContent = "Não foi possível concluir normalmente esta ação. O sistema não repetirá a solicitação automaticamente.";
+      overlay.querySelector("#sisaSystemErrorDetails").textContent = `Tela/canal: ${entry.screen}\nAção: ${entry.action}\nDetalhe técnico: ${entry.message}\nOcorrido em: ${entry.timestamp}`;
+      overlay.querySelector("#sisaSystemErrorCaution").textContent = "Confira a lista ou o histórico da operação antes de tentar novamente, para evitar duplicidade. Os dados preenchidos permanecem na tela por trás deste aviso quando o navegador permite.";
+      overlay.style.display = "flex";
+      window.__sisaErrorDialogOpen = true;
+      overlay.querySelector("button")?.focus();
+    }
+
+    function reportSisaError(error, source = "Aplicação") {
+      if (window.__sisaReportingError) return;
+      window.__sisaReportingError = true;
+      try {
+        const rawMessage = error?.message || (typeof error === "string" ? error : "Falha inesperada sem detalhe técnico.");
+        const message = String(rawMessage).replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, 300);
+        const context = getSisaErrorContext();
+        if (source && source !== "Aplicação") context.action = `${source}${context.action !== "Ação não identificada" ? ` — ${context.action}` : ""}`.slice(0, 120);
+        const signature = `${source}|${message}`;
+        const now = Date.now();
+        if (window.__sisaLastErrorSignature === signature && now - (window.__sisaLastErrorAt || 0) < 1500) return;
+        window.__sisaLastErrorSignature = signature;
+        window.__sisaLastErrorAt = now;
+        const entry = {
+          code: createUniqueId("ERR"),
+          timestamp: new Date().toLocaleString("pt-BR"),
+          screen: context.screen,
+          action: context.action,
+          message
+        };
+        writeSisaErrorLog(entry);
+        if (!Array.isArray(window.__sisaErrorQueue)) window.__sisaErrorQueue = [];
+        window.__sisaErrorQueue.push(entry);
+        if (window.__sisaErrorQueue.length > 10) window.__sisaErrorQueue.shift();
+        console.error(`[SISA ${entry.code}] ${entry.screen} / ${entry.action}: ${message}`, error);
+        showNextSisaError();
+      } catch (reportError) {
+        console.error("Não foi possível exibir a janela de erro do SISA.", reportError, error);
+      } finally {
+        window.__sisaReportingError = false;
+      }
+    }
+
+    function showRecentSisaErrors() {
+      const entries = readSisaErrorLog().slice(0, 10);
+      const html = entries.length
+        ? `<p>Últimos erros registrados neste navegador:</p><div style="max-height:55vh;overflow:auto"><table><thead><tr><th>Código / data</th><th>Tela / ação</th><th>Detalhe</th></tr></thead><tbody>${entries.map((e) => `<tr><td><strong>${escapeHtml(e.code || "-")}</strong><br>${escapeHtml(e.timestamp || "-")}</td><td>${escapeHtml(e.screen || "-")}<br>${escapeHtml(e.action || "-")}</td><td>${escapeHtml(e.message || "-")}</td></tr>`).join("")}</tbody></table></div>`
+        : "<p>Nenhum erro inesperado foi registrado neste navegador.</p>";
+      showModalWithActions("Erros recentes do sistema", html, [{ label: "Fechar", className: "btn btn-primary", onClick: closeModal }]);
+    }
+
+    function installSisaErrorHandlers() {
+      if (window.__sisaErrorHandlersInstalled) return;
+      window.__sisaErrorHandlersInstalled = true;
+      document.addEventListener("click", (event) => {
+        if (event.target?.closest("#sisaSystemErrorOverlay")) return;
+        const button = event.target?.closest("button");
+        if (!button) return;
+        const label = (button.getAttribute("aria-label") || button.innerText || button.textContent || "Ação").trim().replace(/\s+/g, " ");
+        window.__sisaLastActionLabel = label.slice(0, 120);
+        window.__sisaLastActionAt = Date.now();
+      }, true);
+      document.addEventListener("submit", (event) => {
+        const form = event.target;
+        window.__sisaLastActionLabel = `Envio de formulário ${form?.id || "sem identificador"}`;
+        window.__sisaLastActionAt = Date.now();
+      }, true);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && window.__sisaErrorDialogOpen) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          closeSisaErrorDialog();
+        }
+      }, true);
+      window.addEventListener("error", (event) => {
+        const isResourceError = event.target && event.target !== window;
+        const error = event.error || new Error(isResourceError ? "Falha ao carregar um recurso necessário da tela." : (event.message || "Erro inesperado no código da aplicação."));
+        reportSisaError(error, isResourceError ? "Carregamento de recurso" : "Aplicação");
+      });
+      window.addEventListener("unhandledrejection", (event) => {
+        const reason = event.reason;
+        reportSisaError(reason instanceof Error ? reason : new Error(String(reason || "Falha em operação assíncrona.")), "Operação assíncrona");
+      });
+    }
+
+    installSisaErrorHandlers();
+
     (function init() {
       document.getElementById("jsonImportInput").addEventListener("change", handleImportJSONFile);
       document.getElementById("dataCadastro").value = todayIsoLocal();
@@ -7122,7 +7292,8 @@
       resetOsForm();
       renderOsTable();
       loadMatriculaForReading();
-      renderTariffEditor();      updateClock();
+      renderTariffEditor();
+      updateClock();
       setInterval(updateClock, 1000);
     })();
   </script>
