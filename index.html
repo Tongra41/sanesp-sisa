@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SANESP - SISA v4.7 (Edição Local)</title>
+  <title>SANESP - SISA v5.7</title>
   <style>
     :root {
       --bg-desktop: #bcbcbc;
@@ -732,6 +732,12 @@
       margin-top: 2px;
     }
 
+    .client-advanced-filter {flex:1 0 100%;margin-top:3px;border:1px solid #c1d2d7;border-radius:4px;background:#f7fbfc}
+    .client-advanced-filter summary {padding:7px 9px;color:#17495b;font-size:11px;font-weight:bold;cursor:pointer;list-style-position:inside}
+    .client-filter-controls {display:flex;flex-wrap:wrap;align-items:end;gap:8px;padding:8px;border-top:1px solid #d7e4e7}
+    .client-filter-field {display:flex;flex-direction:column;gap:4px;min-width:190px;font-size:10px;color:#526872}
+    .client-filter-field select {min-width:190px;padding:5px 7px}
+
     /* Editor de Faixas Tarifárias */
     .tariff-editor-bar {
       display: flex;
@@ -749,6 +755,9 @@
       min-width: 100%;
       margin-bottom: 8px;
     }
+
+    .identity-policy {display:block;margin-top:4px;color:#566e78;font-size:10px;line-height:1.35}
+    input.identity-locked {background:#edf2f3 !important;color:#4b6069;cursor:not-allowed}
 
     /* Prévia Detalhada da Fatura */
     .fatura-sheet {
@@ -806,6 +815,91 @@
       letter-spacing: 0.5px;
     }
 
+
+    .sanesp-invoice {
+      --inv-ink: #173344;
+      --inv-muted: #55707e;
+      --inv-teal: #0d7893;
+      --inv-aqua: #e8f5f6;
+      --inv-line: #ccdde1;
+      margin-top: 10px;
+      padding: 22px;
+      color: var(--inv-ink);
+      background: #fff;
+      border: 1px solid #bacdd2;
+      border-top: 5px solid var(--inv-teal);
+      box-shadow: 0 2px 10px rgba(18, 61, 76, .10);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+    .invoice-brandbar {display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 0 16px;border-bottom:1px solid var(--inv-line)}
+    .invoice-brand {display:flex;align-items:center;gap:10px}
+    .invoice-mark {width:45px;height:50px;flex:none}
+    .invoice-wordmark {font-size:25px;font-weight:800;letter-spacing:2px;color:var(--inv-teal);line-height:1}
+    .invoice-tagline {margin-top:5px;color:var(--inv-muted);font-size:10px;letter-spacing:.4px}
+    .invoice-brand-meta {display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;color:var(--inv-muted);font-size:10px}
+    .invoice-brand-meta strong {color:var(--inv-ink);font-size:14px;letter-spacing:.5px}
+    .invoice-status-chip {margin-top:3px;padding:4px 8px;border-radius:12px;background:#eef4f5;color:#47616c;font-size:9px;font-weight:bold;letter-spacing:.6px}
+    .invoice-summary-grid {display:grid;grid-template-columns:1.45fr 1fr;gap:15px;padding:16px 0}
+    .invoice-summary-main {padding:12px 14px;background:#f4f8f9;border-left:3px solid var(--inv-teal);line-height:1.55}
+    .invoice-kicker,.invoice-meter-card>span,.invoice-consumption-card span,.invoice-summary-side span {display:block;color:var(--inv-muted);font-size:9px;font-weight:bold;letter-spacing:.65px}
+    .invoice-summary-main h2 {margin:4px 0;font-size:17px;color:var(--inv-ink)}
+    .invoice-docline {margin-top:7px;color:var(--inv-muted)}
+    .invoice-summary-side {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .invoice-summary-side>div {padding:9px 10px;border:1px solid var(--inv-line);background:#fff}
+    .invoice-summary-side strong {display:block;margin-top:5px;font-size:12px;color:var(--inv-ink);overflow-wrap:anywhere}
+    .invoice-summary-side>div:last-child {background:#e8f5f6;border-color:#9fcbd1}
+    .invoice-meter-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:16px}
+    .invoice-meter-card {min-height:62px;padding:9px 10px;border:1px solid var(--inv-line);background:#fff}
+    .invoice-meter-card strong {display:block;margin-top:6px;font-size:12px}
+    .invoice-meter-card small {display:block;margin-top:3px;color:var(--inv-muted);font-size:9px}
+    .invoice-consumption-card {grid-column:span 4;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px;background:var(--inv-aqua);border:1px solid #acd4d9}
+    .invoice-consumption-card strong {display:block;margin-top:4px;font-size:19px;color:var(--inv-teal)}
+    .invoice-section-heading {display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 7px;padding-bottom:6px;border-bottom:1px solid var(--inv-line);color:var(--inv-ink);font-size:10px;font-weight:bold;letter-spacing:.5px}
+    .invoice-section-heading span:last-child {color:var(--inv-muted);font-size:9px;font-weight:normal;letter-spacing:0;text-align:right}
+    .invoice-table-wrap {overflow-x:auto}
+    .invoice-items-table,.invoice-history-table {width:100%;min-width:500px;border-collapse:collapse;background:#fff}
+    .invoice-items-table th,.invoice-history-table th {padding:8px;background:#edf4f5;border:1px solid var(--inv-line);color:var(--inv-ink);font-size:10px;text-align:left}
+    .invoice-items-table td,.invoice-history-table td {padding:7px 8px;border:1px solid #e0e9eb;font-size:10px}
+    .invoice-items-table th:last-child,.invoice-items-table td:last-child,.invoice-history-table td:nth-child(3) {text-align:right}
+    .invoice-items-table tbody tr:nth-child(even),.invoice-history-table tbody tr:nth-child(even) {background:#f8fbfb}
+    .invoice-totals-grid {display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin:12px 0}
+    .invoice-value-list {padding:10px 12px;border:1px solid var(--inv-line)}
+    .invoice-value-list>div {display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #d2dfe2;font-size:10px}
+    .invoice-value-list>div:last-child {border-bottom:0}
+    .invoice-discount-line {color:#276c54}
+    .invoice-grand-total {display:flex;flex-direction:column;justify-content:center;padding:13px 15px;background:#0d7893;color:#fff}
+    .invoice-grand-total>span {font-size:10px;font-weight:bold;letter-spacing:.7px}
+    .invoice-grand-total>strong {margin:5px 0;font-size:25px}
+    .invoice-grand-total small {font-size:10px;opacity:.9}
+    .invoice-history-section {margin-top:12px}
+    .invoice-payment-grid {display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:14px}
+    .invoice-barcode-card,.invoice-pix-card {padding:9px 11px;border:1px solid var(--inv-line);background:#fbfdfd}
+    .barcode-bars {height:46px;margin:10px 4px 5px;background:repeating-linear-gradient(90deg,#132c35 0 2px,transparent 2px 4px,#132c35 4px 5px,transparent 5px 8px,#132c35 8px 12px,transparent 12px 14px);opacity:.66}
+    .barcode-caption {color:#6d7f85;font-family:monospace;font-size:9px;text-align:center;letter-spacing:.3px}
+    .pix-content {display:flex;align-items:center;gap:12px;min-height:69px}
+    .pix-qr-placeholder {display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:66px;border:1px dashed #9eb7bc;background:#f1f6f7;color:#677f86;font-size:9px;text-align:center;line-height:1.5}
+    .pix-content strong {font-size:11px;color:var(--inv-ink)}
+    .pix-content p {margin:4px 0 0;color:var(--inv-muted);font-size:9px}
+    .invoice-footer {display:flex;justify-content:space-between;gap:15px;margin-top:15px;padding-top:10px;border-top:1px solid var(--inv-line);font-size:9px;color:var(--inv-muted)}
+    .invoice-footer>div:first-child {display:flex;flex-direction:column;gap:3px}
+    .invoice-demo-note {max-width:52%;text-align:right}
+    @media (max-width:760px) {
+      .sanesp-invoice {padding:13px}
+      .invoice-summary-grid,.invoice-totals-grid,.invoice-payment-grid {grid-template-columns:1fr}
+      .invoice-meter-grid {grid-template-columns:repeat(2,1fr)}
+      .invoice-consumption-card {grid-column:span 2}
+      .invoice-brandbar {align-items:flex-start}
+      .invoice-brand-meta {max-width:52%}
+      .invoice-footer {flex-direction:column}
+      .invoice-demo-note {max-width:none;text-align:left}
+    }
+    @media print {
+      #faturaDetalhada {box-shadow:none;border:0;border-top:4px solid #0d7893;padding:10px;font-size:10px}
+      .invoice-items-table th,.invoice-history-table th {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .invoice-grand-total,.invoice-brandbar,.invoice-consumption-card {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .invoice-history-section,.invoice-payment-grid {break-inside:avoid}
+    }
     /* Ficha Completa */
     .ficha-sheet {
       background: #ffffff;
@@ -978,12 +1072,12 @@
     <div class="title-bar">
       <div class="title-bar-left">
         <span class="win-badge">JAVA / SISA</span>
-        <span>SANESP - SISA v4.3 (Sistema Integrado de Saneamento)</span>
+        <span>SANESP - SISA v5.7 (Sistema Integrado de Saneamento)</span>
       </div>
       <div class="win-controls">
         <span title="Minimizar">_</span>
         <span title="Maximizar">□</span>
-        <span title="Fechar" onclick="showModal('Aviso do Sistema', 'Para encerrar a sessão local do SISA v4.7 • Edição Local, utilize o menu Arquivo ou feche a aba do navegador.')">×</span>
+        <span title="Fechar" onclick="showModal('Aviso do Sistema', 'Para encerrar a sessão local do SISA v5.7 • Edição Local, utilize o menu Arquivo ou feche a aba do navegador.')">×</span>
       </div>
     </div>
 
@@ -1055,7 +1149,7 @@
       <div class="menu-item" data-menu="ajuda">
         <button class="menu-btn" type="button">Ajuda</button>
         <div class="dropdown">
-          <button type="button" onclick="showManualModal(); closeMenus();"><span>Manual Rápido SISA v4.7 • Edição Local</span><span class="menu-shortcut">F1</span></button>
+          <button type="button" onclick="showManualModal(); closeMenus();"><span>Manual Rápido SISA v5.7 • Edição Local</span><span class="menu-shortcut">F1</span></button>
           <button type="button" onclick="showAboutModal(); closeMenus();"><span>Sobre o Sistema</span></button>
         </div>
       </div>
@@ -1067,6 +1161,7 @@
         <div class="tool-group">
           <span class="tool-group-label">Clientes & UCs</span>
           <button class="hdr-btn hdr-btn-primary" type="button" onclick="openCadastroClienteModal()">👤 Clientes</button>
+          <button class="hdr-btn hdr-btn-locate" type="button" aria-label="Localizar cliente por nome, CPF/CNPJ, matrícula ou número do imóvel" onclick="locateClient()">🔎 Localizar Cliente</button>
           <button class="hdr-btn" type="button" onclick="activateTab('cadastro'); resetForm();">🏠 Imóvel / UC</button>
           <button class="hdr-btn" type="button" onclick="openRegistrarAtendimentoModal()">📞 Atendimento</button>
         </div>
@@ -1100,8 +1195,6 @@
       </div>
     </header>
 
-    <div class="local-data-notice" role="note"><strong>Modo local:</strong> os registros ficam somente neste navegador (localStorage). Faça backups JSON regularmente. Não use em computador compartilhado nem como base oficial de cobrança.</div>
-
     <!-- Área de Trabalho -->
     <div class="workspace">
       <!-- Barra Lateral -->
@@ -1110,13 +1203,13 @@
           <div class="side-box-title">Responsável pelo Relacionamento</div>
           <div class="side-stat"><span>Responsável:</span><strong>OP_RELAC04</strong></div>
           <div class="side-stat"><span>Unidade:</span><strong>URM-CENTRO</strong></div>
-          <div class="side-stat"><span>Versão:</span><strong>SISA v4.7 • Edição Local</strong></div>
-          <div class="side-stat"><span>Armazenamento:</span><strong>Este navegador</strong></div>
+          <div class="side-stat"><span>Versão:</span><strong>SISA v5.7</strong></div>
         </div>
 
         <div class="side-box">
           <div class="side-box-title">Acesso Rápido</div>
           <button class="side-nav-btn" type="button" onclick="openCadastroClienteModal();">👤 Cadastro de Clientes</button>
+          <button class="side-nav-btn side-nav-btn-locate" type="button" onclick="locateClient();">🔎 Localizar Cliente</button>
           <button class="side-nav-btn" type="button" onclick="activateTab('cadastro'); resetForm();">+ Imóvel / Unidade Consumidora</button>
           <button class="side-nav-btn" type="button" onclick="openAgendarInstalacaoHidrometroModal();">📅 Agendar Inst. Hidrômetro</button>
           <button class="side-nav-btn" type="button" onclick="activateTab('consulta');">🔍 Consultar Matrículas</button>
@@ -1170,16 +1263,18 @@
                   <label for="codigoImovel">Código do Imóvel <span class="req">*</span></label>
                   <div class="inline-group">
                     <input type="text" id="codigoImovel" required placeholder="Ex: IMV-2026-001" />
-                    <button class="btn" type="button" onclick="generateCodigoImovel()" title="Gerar código do imóvel">Gerar</button>
+                    <button class="btn" id="btnGerarCodigoImovel" type="button" onclick="generateCodigoImovel()" title="Gerar código do imóvel">Gerar</button>
                   </div>
+                  <small class="identity-policy">Após salvar e associar ao cliente, só pode ser alterado pelo fluxo de mudança de endereço.</small>
                 </div>
 
                 <div class="field">
                   <label for="matricula">Matrícula / Unidade Consumidora <span class="req">*</span></label>
                   <div class="inline-group">
                     <input type="text" id="matricula" required placeholder="Ex: 104829-0" />
-                    <button class="btn" type="button" onclick="generateMatricula()" title="Gerar matrícula automática">Gerar</button>
+                    <button class="btn" id="btnGerarMatricula" type="button" onclick="generateMatricula()" title="Gerar matrícula automática">Gerar</button>
                   </div>
+                  <small class="identity-policy">Após salvar e associar ao cliente, só pode ser alterada pelo fluxo de mudança de endereço.</small>
                 </div>
 
                 <div class="field">
@@ -1269,7 +1364,6 @@
                   <label for="coordenadas">Coordenadas Geográficas (Lat / Long)</label>
                   <div class="inline-group">
                     <input type="text" id="coordenadas" placeholder="-23.561684, -46.655981" />
-                    <button class="btn" type="button" onclick="fillSampleCoords()" title="Preencher coordenadas de referência">GPS</button>
                   </div>
                 </div>
 
@@ -1418,6 +1512,24 @@
                 <input type="number" id="leituraAtual" min="0" value="114" oninput="calculatePreview()" />
               </div>
               <div class="field">
+                <label for="dataLeituraAnterior">Data da leitura anterior</label>
+                <input type="date" id="dataLeituraAnterior" oninput="calculatePreview()" />
+              </div>
+              <div class="field">
+                <label for="dataLeituraAtual">Data da leitura atual</label>
+                <input type="date" id="dataLeituraAtual" oninput="calculatePreview()" />
+              </div>
+              <div class="field">
+                <label for="leiturista">Leiturista / Agente</label><input id="leiturista" type="text" placeholder="Nome ou código do agente" />
+              </div>
+              <div class="field">
+                <label for="situacaoLeitura">Condição da leitura</label>
+                <select id="situacaoLeitura"><option>Leitura real</option><option>Leitura estimada</option><option>Hidrômetro inacessível</option><option>Imóvel fechado</option><option>Suspeita de vazamento</option><option>Hidrômetro danificado</option></select>
+              </div>
+              <div class="field">
+                <label for="observacaoLeitura">Observação / motivo de estimativa ou ocorrência</label><input id="observacaoLeitura" type="text" placeholder="Obrigatório para leitura estimada ou ocorrência" />
+              </div>
+              <div class="field">
                 <label for="referenciaMes">Competência / Referência</label>
                 <input type="text" id="referenciaMes" value="12/2026" oninput="calculatePreview()" />
               </div>
@@ -1444,12 +1556,13 @@
             </div>
 
             <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-              <button class="btn btn-primary" type="button" onclick="applyReadingToRecord()">✅ Gravar Consumo na Matrícula</button>
+              <button class="btn" type="button" onclick="applyReadingToRecord()">💾 Registrar leitura / ocorrência</button>
+              <button class="btn btn-primary" type="button" onclick="approveCurrentBill()">✅ Aprovar conta e lançar débito</button>
               <button class="btn" type="button" onclick="calculatePreview()">🧮 Atualizar Prévia Detalhada</button>
               <button class="btn" type="button" onclick="resetTariffDefaults()">↺ Restaurar Faixas Padrão</button>
               <button class="btn" type="button" onclick="showTariffTableModal()">📊 Ver Faixas Ativas</button>
-              <button class="btn" type="button" onclick="copyLinhaDigitavel()">📋 Copiar linha de simulação</button>
-              <button class="btn" type="button" onclick="window.print()">🖨️ Imprimir Prévia</button>
+              <button class="btn" type="button" onclick="prepareInvoiceEmail()">✉️ Preparar e-mail da conta</button>
+              <button class="btn" type="button" onclick="printHtmlContent(document.getElementById('faturaDetalhada').outerHTML, 'Conta demonstrativa SANESP')">🖨️ Imprimir Conta</button>
             </div>
           </fieldset>
 
@@ -1492,60 +1605,102 @@
             </div>
           </fieldset>
 
-          <!-- Demonstrativo Detalhado da Fatura -->
-          <div class="fatura-sheet" id="faturaDetalhada">
-            <div class="swing-info-banner" role="note"><strong>SIMULAÇÃO — NÃO É FATURA, BOLETO OU DOCUMENTO PAGÁVEL.</strong> Valores e código são demonstrativos e não estão conectados à arrecadação.</div>
-            <div class="fatura-header">
-              <div>
-                <div style="font-size: 14px; font-weight: bold; color: var(--accent-blue);">SANESP - SISA v4.7 • SIMULAÇÃO — NÃO É FATURA</div>
-                <div style="font-size: 11px; color: var(--text-muted);" id="fatRegraResumo">Cálculo por faixas progressivas (m³) • Esgoto 80%</div>
+          <!-- Fatura demonstrativa com identidade visual própria SANESP -->
+          <article class="sanesp-invoice" id="faturaDetalhada" aria-label="Fatura demonstrativa SANESP">
+            <header class="invoice-brandbar">
+              <div class="invoice-brand">
+                <svg class="invoice-mark" viewBox="0 0 52 58" role="img" aria-label="Símbolo SANESP">
+                  <path d="M26 3C18 16 7 27 7 37a19 19 0 0 0 38 0C45 27 34 16 26 3Z" fill="#0d7893"/>
+                  <path d="M14 38c4-4 8-4 12 0s8 4 12 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M18 45c3-2 6-2 9 0s6 2 9 0" fill="none" stroke="#b8edf0" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <div><div class="invoice-wordmark">SANESP</div><div class="invoice-tagline">Saneamento • Água • Cuidado</div></div>
               </div>
-              <div style="text-align: right; font-size: 11px;">
-                <div><strong>Competência:</strong> <span id="fatRef">12/2026</span></div>
-                <div><strong>Vencimento:</strong> <span id="fatVenc">--/--/----</span></div>
+              <div class="invoice-brand-meta">
+                <strong>CONTA DE ÁGUA E ESGOTO</strong>
+                <span>Sistema Integrado de Saneamento • Unidade URM-CENTRO</span>
+                <span class="invoice-status-chip">DEMONSTRATIVO INTERNO</span>
               </div>
+            </header>
+
+            <section class="invoice-summary-grid" aria-label="Resumo da fatura">
+              <div class="invoice-summary-main">
+                <div class="invoice-kicker">RESPONSÁVEL FINANCEIRO</div>
+                <h2 id="fatTitular">-</h2>
+                <div id="fatEndereco">-</div>
+                <div id="fatCidade">-</div>
+                <div class="invoice-docline">CPF/CNPJ: <strong id="fatDoc">-</strong></div>
+                <div class="invoice-docline">E-mail para fatura: <strong id="fatEmailDest">-</strong></div>
+                <div class="invoice-docline">Avisos SANESP por e-mail: <strong id="fatEmailNotif">-</strong></div>
+              </div>
+              <div class="invoice-summary-side">
+                <div><span>MATRÍCULA</span><strong id="fatMatricula">-</strong></div>
+                <div><span>Nº DA CONTA</span><strong id="fatContaNum">-</strong></div>
+                <div><span>REFERÊNCIA</span><strong id="fatRef">-</strong></div>
+                <div><span>VENCIMENTO</span><strong id="fatVenc">-</strong></div>
+              </div>
+            </section>
+
+            <section class="invoice-meter-grid" aria-label="Dados de leitura e consumo">
+              <div class="invoice-meter-card"><span>HIDRÔMETRO</span><strong id="fatHidro">-</strong></div>
+              <div class="invoice-meter-card"><span>CATEGORIA / ECONOMIAS</span><strong id="fatCatEcon">-</strong></div>
+              <div class="invoice-meter-card"><span>LEITURA ANTERIOR</span><strong id="fatLeituraAnterior">-</strong><small id="fatDataLeituraAnterior">Data não informada</small></div>
+              <div class="invoice-meter-card"><span>LEITURA ATUAL</span><strong id="fatLeituraAtual">-</strong><small id="fatDataLeituraAtual">Data não informada</small></div>
+              <div class="invoice-consumption-card"><div><span>CONSUMO NO PERÍODO</span><strong id="fatConsumoPeriodo">-</strong></div><div><span>VOLUME FATURADO</span><strong id="fatVolumeFaturado">-</strong></div></div>
+            </section>
+
+            <div class="invoice-section-heading"><span>DETALHAMENTO DOS LANÇAMENTOS</span><span id="fatRegraResumo">Tarifas e regras configuradas localmente</span></div>
+            <div class="invoice-table-wrap">
+              <table class="invoice-items-table">
+                <thead><tr><th>Descrição</th><th>Volume / Base</th><th>Tarifa</th><th>Valor</th></tr></thead>
+                <tbody id="fatItensBody"></tbody>
+              </table>
             </div>
 
-            <div class="fatura-grid">
-              <div class="fatura-box">
-                <div><strong>Cód. Imóvel / Matrícula:</strong> <span id="fatMatricula">-</span></div>
-                <div><strong>Responsável Financeiro:</strong> <span id="fatTitular">-</span></div>
-                <div><strong>CPF/CNPJ:</strong> <span id="fatDoc">-</span></div>
-                <div><strong>Categoria / Economias:</strong> <span id="fatCatEcon">-</span></div>
+            <section class="invoice-totals-grid" aria-label="Resumo de valores">
+              <div class="invoice-value-list">
+                <div><span>Serviço de água</span><strong id="fatValorAgua">R$ 0,00</strong></div>
+                <div><span>Coleta e tratamento de esgoto</span><strong id="fatValorEsgoto">R$ 0,00</strong></div>
+                <div><span>Serviços adicionais</span><strong id="fatValorExtras">R$ 0,00</strong></div>
+                <div class="invoice-discount-line"><span>Descontos / abatimentos</span><strong id="fatValorDesconto">R$ 0,00</strong></div>
               </div>
-              <div class="fatura-box">
-                <div><strong>Endereço:</strong> <span id="fatEndereco">-</span></div>
-                <div><strong>Bairro / Município:</strong> <span id="fatCidade">-</span></div>
-                <div><strong>Hidrômetro / Abastecimento:</strong> <span id="fatHidro">-</span></div>
-                <div><strong>Leituras / Consumo Faturado:</strong> <span id="fatLeituras">100 / 114 m³</span></div>
+              <div class="invoice-grand-total"><span>TOTAL DESTA CONTA</span><strong id="fatTotalGeral">R$ 0,00</strong><small>Vencimento: <span id="fatVencResumo">-</span></small></div>
+            </section>
+
+            <section class="invoice-history-section">
+              <div class="invoice-section-heading"><span>ÚLTIMAS CONTAS REGISTRADAS</span><span>Histórico local desta matrícula</span></div>
+              <div class="invoice-table-wrap"><table class="invoice-history-table">
+                <thead><tr><th>Referência</th><th>Vencimento</th><th>Valor</th><th>Situação</th></tr></thead>
+                <tbody id="fatHistoricoBody"><tr><td colspan="4">Nenhuma conta anterior registrada para esta matrícula.</td></tr></tbody>
+              </table></div>
+            </section>
+
+            <section class="invoice-payment-grid" aria-label="Informações de pagamento demonstrativas">
+              <div class="invoice-barcode-card">
+                <div class="invoice-section-heading"><span>CÓDIGO DE BARRAS</span><span>Representação visual</span></div>
+                <div class="barcode-bars" aria-label="Barras demonstrativas, sem leitura para pagamento"></div>
+                <div class="barcode-caption" id="fatLinhaDigitavel">CÓDIGO DEMONSTRATIVO — PAGAMENTO NÃO INTEGRADO</div>
               </div>
-            </div>
+              <div class="invoice-pix-card">
+                <div class="invoice-section-heading"><span>PIX</span><span>Pagamento instantâneo</span></div>
+                <div class="pix-content"><div class="pix-qr-placeholder" role="img" aria-label="QR Pix indisponível">QR PIX<br><strong>INDISPONÍVEL</strong></div><div><strong>Pix SANESP</strong><p>Chave Pix não cadastrada.</p><p>QR de pagamento não integrado.</p></div></div>
+              </div>
+            </section>
 
-            <table class="fatura-table">
-              <thead>
-                <tr>
-                  <th>Descrição do Item / Faixa de Consumo</th>
-                  <th>Volume / Base</th>
-                  <th>Tarifa / Percentual</th>
-                  <th>Valor (R$)</th>
-                </tr>
-              </thead>
-              <tbody id="fatItensBody"></tbody>
-            </table>
-
-            <div class="fatura-total-bar">
-              <span>VALOR TOTAL ESTIMADO DA PRÉVIA</span>
-              <span id="fatTotalGeral" style="font-size: 15px; color: var(--accent-blue);">R$ 0,00</span>
-            </div>
-
-            <div class="barcode-mock" id="fatLinhaDigitavel">
-              LINHA DIGITÁVEL FICTÍCIA (NÃO PAGÁVEL): 82600000000-0 00000000000-0 00000000000-0 00000000000-0
-            </div>
-          </div>
+            <footer class="invoice-footer">
+              <div><strong>Atendimento SANESP</strong><span>Informe matrícula e referência ao solicitar atendimento.</span></div>
+              <div class="invoice-demo-note">Documento demonstrativo interno. Não possui código de barras processável, chave Pix ou integração de cobrança.</div>
+            </footer>
+          </article>
         </section>
 
         <!-- ABA 4: ORDENS DE SERVIÇO -->
         <section class="tab-panel" id="panel-os" role="tabpanel" aria-labelledby="tab-os">
+          <section class="workflow-dashboard" aria-label="Painel de etapas operacionais" style="padding:10px;margin:8px 0;background:#f2f7fa;border:1px solid #94acbb;border-radius:4px;">
+            <h2 style="margin:0 0 6px;font-size:15px;color:#173b57;">Painel de etapas operacionais</h2>
+            <p style="margin:0 0 8px;color:#445;">Acompanhe cada atendimento desde a análise até a confirmação do serviço em campo. A área e a equipe são atribuídas pela natureza do serviço e ficam na fila local; esta versão não envia notificações externas nem distribui OS entre dispositivos.</p>
+            <div id="osWorkflowSummary" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </section>
           <form id="osForm" onsubmit="handleSaveOs(event)">
             <fieldset>
               <legend>Abertura, Protocolo, Agendamento e Execução de Ordem de Serviço (OS)</legend>
@@ -1573,7 +1728,7 @@
 
                 <div class="field">
                   <label for="osTipo">Tipo de Serviço <span class="req">*</span></label>
-                  <select id="osTipo" required>
+                  <select id="osTipo" required onchange="syncOsRoutingFromType(true)">
                     <option value="Instalação de Hidrômetro">Instalação de Hidrômetro</option>
                     <option value="Solicitação de Ligação de Água">Solicitação de Ligação de Água</option>
                     <option value="Solicitação de Ligação de Esgoto">Solicitação de Ligação de Esgoto</option>
@@ -1583,6 +1738,7 @@
                     <option value="Troca / Aferição de Hidrômetro">Troca / Aferição de Hidrômetro</option>
                     <option value="Desobstrução de Esgoto">Desobstrução de Esgoto</option>
                     <option value="Vistoria Cadastral / Cavalete">Vistoria Cadastral / Cavalete</option>
+                    <option value="Alteração de Titularidade">Alteração de Titularidade</option>
                   </select>
                 </div>
 
@@ -1601,8 +1757,19 @@
                 </div>
 
                 <div class="field">
-                  <label for="osStatus">Status da OS</label>
-                  <select id="osStatus" onchange="handleOsStatusChange()">
+                  <label for="osAreaResponsavel">Área responsável pelo atendimento</label>
+                  <input type="text" id="osAreaResponsavel" readonly value="" aria-readonly="true" />
+                </div>
+
+                <div class="field">
+                  <label for="osEtapa">Etapa do atendimento</label>
+                  <select id="osEtapa" onchange="syncOsStatusFromEtapa()">
+                    <option>Aguardando análise</option><option>Aguardando vistoria</option><option>Aguardando agendamento</option><option>Aguardando execução</option><option>Em execução</option><option>Aguardando confirmação</option><option>Bloqueada por pendência</option><option>Concluída</option><option>Cancelada</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="osStatus">Status técnico da OS</label>
+                  <select id="osStatus" onchange="syncOsStageFromStatus()">
                     <option value="Aberta">Aberta</option>
                     <option value="Agendada">Agendada</option>
                     <option value="Concluída">Concluída</option>
@@ -1647,7 +1814,23 @@
 
                 <div class="field span-3">
                   <label for="osDescricao">Relato / Instruções de Campo</label>
-                  <textarea id="osDescricao" rows="2" placeholder="Descreva o problema relatado, ponto de referência ou restrição de acesso..."></textarea>
+                  <textarea id="osDescricao" rows="2" placeholder="Problema, viabilidade, ponto de referência, autorização ou restrição de acesso..."></textarea>
+                </div>
+                <div class="field span-3">
+                  <label for="osResultadoExecucao">Resultado / Laudo de campo <span class="req">*</span> ao concluir</label>
+                  <textarea id="osResultadoExecucao" rows="2" placeholder="Informe o que foi executado, resultado, impedimentos ou providência necessária."></textarea>
+                </div>
+                <div class="field">
+                  <label for="osComprovante">Autorização / comprovante</label>
+                  <input type="text" id="osComprovante" placeholder="Protocolo, ordem de liberação ou documento conferido" />
+                </div>
+                <div class="field">
+                  <label for="osHidrometroInstalado">Nº do hidrômetro instalado</label>
+                  <input type="text" id="osHidrometroInstalado" placeholder="Obrigatório para concluir instalação" />
+                </div>
+                <div class="field">
+                  <label for="osLeituraInicial">Leitura inicial do hidrômetro (m³)</label>
+                  <input type="number" id="osLeituraInicial" min="0" step="1" placeholder="Obrigatória na instalação" />
                 </div>
               </div>
 
@@ -1662,7 +1845,7 @@
 
           <div class="toolbar">
             <div class="toolbar-left">
-              <input type="text" id="osSearchInput" placeholder="Filtrar por nº OS, protocolo, matrícula, material ou equipe..." oninput="renderOsTable()" style="width: 260px;" />
+              <input type="text" id="osSearchInput" placeholder="Filtrar por OS, matrícula, serviço, área ou equipe..." oninput="renderOsTable()" style="width: 260px;" />
               <select id="osFilterStatus" onchange="renderOsTable()">
                 <option value="">Todos os Status</option>
                 <option value="Aberta">Aberta</option>
@@ -1670,10 +1853,13 @@
                 <option value="Concluída">Concluída</option>
                 <option value="Cancelada">Cancelada</option>
               </select>
+              <select id="osFilterEtapa" onchange="renderOsTable()"><option value="">Todas as etapas</option><option>Aguardando análise</option><option>Aguardando vistoria</option><option>Aguardando agendamento</option><option>Aguardando execução</option><option>Em execução</option><option>Aguardando confirmação</option><option>Bloqueada por pendência</option><option>Em atraso</option><option>Concluída</option><option>Cancelada</option></select>
+              <select id="osFilterArea" onchange="renderOsTable()"><option value="">Todas as áreas</option><option>Hidrometria e Instalação</option><option>Vistoria Técnica e Cavalete</option><option>Ligações e Rede de Água</option><option>Esgoto e Desobstrução</option><option>Corte e Suspensão</option><option>Relacionamento e Cadastro</option><option>Triagem Operacional</option></select>
               <button class="btn" type="button" onclick="clearOsFilters()">✖ Limpar Filtros</button>
             </div>
             <div class="toolbar-right">
-              <button class="btn btn-primary" type="button" onclick="openFichaOsModal()">🖨️ Ficha Completa OS</button>
+              <button class="btn btn-primary" type="button" onclick="loadSelectedOsToForm()">✏️ Editar / avançar etapa</button>
+              <button class="btn" type="button" onclick="openFichaOsModal()">🖨️ Ficha Completa OS</button>
               <button class="btn" type="button" onclick="printFichaOsDirect()">📄 Imprimir OS</button>
               <button class="btn" type="button" onclick="showSelectedOsDetails()">🔎 Detalhes OS</button>
               <button class="btn" type="button" onclick="toggleSelectedOsStatus('Concluída')">✔️ Marcar Concluída</button>
@@ -1683,6 +1869,7 @@
             </div>
           </div>
 
+          <p style="margin:4px 0;padding:5px 7px;font-size:11px;color:#444;background:#f4f4f4;border:1px solid #ccc;">Clique uma vez para selecionar uma OS; dê <strong>duplo clique</strong> na linha para carregar os dados no formulário de edição.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1691,9 +1878,10 @@
                   <th class="sortable" tabindex="0" role="button" data-sort-col="protocolo" onclick="sortOsBy('protocolo')">Protocolo <span class="sort-arrow" id="sort-os-protocolo"></span></th>
                   <th class="sortable" tabindex="0" role="button" data-sort-col="matricula" onclick="sortOsBy('matricula')">Matrícula <span class="sort-arrow" id="sort-os-matricula"></span></th>
                   <th class="sortable" tabindex="0" role="button" data-sort-col="tipo" onclick="sortOsBy('tipo')">Tipo de Serviço <span class="sort-arrow" id="sort-os-tipo"></span></th>
+                  <th class="sortable" tabindex="0" role="button" data-sort-col="areaResponsavel" onclick="sortOsBy('areaResponsavel')">Área Responsável <span class="sort-arrow" id="sort-os-areaResponsavel"></span></th>
                   <th class="sortable" tabindex="0" role="button" data-sort-col="dataAgendamento" onclick="sortOsBy('dataAgendamento')">Agendamento (Dia/Hora) <span class="sort-arrow" id="sort-os-dataAgendamento"></span></th>
                   <th class="sortable" tabindex="0" role="button" data-sort-col="materiais" onclick="sortOsBy('materiais')">Materiais / Hidrômetro <span class="sort-arrow" id="sort-os-materiais"></span></th>
-                  <th class="sortable" tabindex="0" role="button" data-sort-col="dataAbertura" onclick="sortOsBy('dataAbertura')">Abertura <span class="sort-arrow" id="sort-os-dataAbertura"></span></th>
+                  <th class="sortable" tabindex="0" role="button" data-sort-col="prazoAtendimento" onclick="sortOsBy('prazoAtendimento')">Prazo / SLA <span class="sort-arrow" id="sort-os-prazoAtendimento"></span></th>
                   <th class="sortable" tabindex="0" role="button" data-sort-col="status" onclick="sortOsBy('status')">Status <span class="sort-arrow" id="sort-os-status"></span></th>
                 </tr>
               </thead>
@@ -1707,7 +1895,7 @@
     <!-- Barra de Status -->
     <footer class="status-bar">
       <div>
-        <span class="status-cell" id="statusMessage">Pronto — SISA v4.7 • Edição Local operacional (Relacionamento com Clientes).</span>
+        <span class="status-cell" id="statusMessage">Pronto — SISA v5.7 operacional (Relacionamento com Clientes).</span>
         <span class="status-cell" id="statusSelection">Nenhuma linha selecionada.</span>
       </div>
       <div>
@@ -1760,6 +1948,46 @@
         ? crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase()
         : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`.toUpperCase();
       return `${prefix}-${token}`;
+    }
+
+    const OS_AREAS = ["Hidrometria e Instalação", "Vistoria Técnica e Cavalete", "Ligações e Rede de Água", "Esgoto e Desobstrução", "Corte e Suspensão", "Relacionamento e Cadastro", "Triagem Operacional"];
+    function resolveOsRouting(tipo) {
+      const key = String(tipo || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      if (key.includes("titularidade")) return { area: "Relacionamento e Cadastro", equipe: "RELACIONAMENTO-URM", prefixes: ["RELACIONAMENTO-"] };
+      if (key.includes("corte") || key.includes("suspens")) return { area: "Corte e Suspensão", equipe: "EQUIPE-CORTE-01", prefixes: ["EQUIPE-CORTE-"] };
+      if (key.includes("esgoto") || key.includes("desobstrucao")) return { area: "Esgoto e Desobstrução", equipe: "EQUIPE-ESGOTO-01", prefixes: ["EQUIPE-ESGOTO-"] };
+      if (key.includes("instalacao") && key.includes("hidrometro")) return { area: "Hidrometria e Instalação", equipe: "EQUIPE-HIDRO-01", prefixes: ["EQUIPE-HIDRO-"] };
+      if (key.includes("troca") || key.includes("afericao") || key.includes("hidrometro")) return { area: "Hidrometria e Instalação", equipe: "EQUIPE-HIDRO-02", prefixes: ["EQUIPE-HIDRO-"] };
+      if (key.includes("vistoria") || key.includes("cavalete")) return { area: "Vistoria Técnica e Cavalete", equipe: "EQUIPE-HIDRO-02", prefixes: ["EQUIPE-HIDRO-"] };
+      if (key.includes("vazamento") || key.includes("ramal")) return { area: "Ligações e Rede de Água", equipe: "EQUIPE-REDE-02", prefixes: ["EQUIPE-REDE-"] };
+      if (key.includes("religacao") || key.includes("ligacao de agua") || key.includes("rede de agua")) return { area: "Ligações e Rede de Água", equipe: "EQUIPE-REDE-01", prefixes: ["EQUIPE-REDE-"] };
+      return { area: "Triagem Operacional", equipe: "EQUIPE-TRIAGEM-01", prefixes: ["EQUIPE-TRIAGEM-"] };
+    }
+    function normalizeOsRouting(os) {
+      const route = resolveOsRouting(os?.tipo);
+      const team = String(os?.equipe || "").trim();
+      const compatible = route.prefixes.some((prefix) => team.toUpperCase().startsWith(prefix));
+      return { ...os, areaResponsavel: route.area, equipe: compatible ? team : route.equipe };
+    }
+
+    function saveLocalTransaction(entries) {
+      const snapshot = entries.map(([key]) => [key, localStorage.getItem(key)]);
+      try {
+        for (const [key, rawValue] of entries) {
+          const value = key === OS_STORAGE_KEY && Array.isArray(rawValue) ? rawValue.map(normalizeOsRouting) : rawValue;
+          const serialized = JSON.stringify(value);
+          if (!safeSetLocalStorage(key, serialized) || localStorage.getItem(key) !== serialized) throw new Error(`Falha ao confirmar a gravação de ${key}.`);
+        }
+        return true;
+      } catch (error) {
+        const failures = [];
+        for (const [key, previous] of snapshot) {
+          try { if (previous === null) localStorage.removeItem(key); else localStorage.setItem(key, previous); }
+          catch (_) { failures.push(key); }
+        }
+        if (failures.length) throw new Error(`${error.message} A reversão também falhou para: ${failures.join(', ')}.`);
+        throw error;
+      }
     }
 
     function safeSetLocalStorage(key, value) {
@@ -1873,7 +2101,7 @@
 
     function saveTariffBrackets(bracketsObj) {
       const sanitized = cloneTariffs(bracketsObj);
-      safeSetLocalStorage(TARIFF_STORAGE_KEY, JSON.stringify(sanitized));
+      if (!safeSetLocalStorage(TARIFF_STORAGE_KEY, JSON.stringify(sanitized))) throw new Error("Não foi possível persistir as tarifas no armazenamento local.");
       TARIFF_BRACKETS = sanitized;
     }
 
@@ -2212,9 +2440,32 @@
     }
 
     function saveClientes(list) {
-      safeSetLocalStorage(CLIENTES_STORAGE_KEY, JSON.stringify(list));
+      if (!safeSetLocalStorage(CLIENTES_STORAGE_KEY, JSON.stringify(list))) throw new Error("Não foi possível persistir os dados no armazenamento local.");
       populateClienteSelectForImovel(list);
       updateSidebarAndKPIs(loadRecords(), loadOsRecords(), loadSolicitacoes(), list, loadDebitos());
+    }
+
+    function isValidEmailAddress(value) {
+      const email = String(value || "").trim();
+      return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    }
+
+    function findClientForProperty(record) {
+      if (!record) return null;
+      const clients = loadClientes();
+      if (record.clienteId) {
+        const byId = clients.find((c) => c.idCliente === record.clienteId);
+        if (byId) return byId;
+      }
+      const digits = String(record.documento || "").replace(/\D/g, "");
+      return digits ? clients.find((c) => String(c.documento || "").replace(/\D/g, "") === digits) || null : null;
+    }
+
+    function getInvoiceEmailForProperty(record) {
+      const client = findClientForProperty(record);
+      const fromClient = client?.emailFatura || client?.email || "";
+      const candidate = String(fromClient || record?.emailFatura || record?.emailContato || "").trim();
+      return candidate && candidate !== "-" ? candidate : "";
     }
 
     function populateClienteSelectForImovel(clientes = loadClientes()) {
@@ -2298,6 +2549,7 @@
         emailFatura: extra.emailFatura || "",
         canalPreferencial: extra.canalPreferencial || "WhatsApp",
         faturaDigital: extra.faturaDigital || "Sim",
+        receberNotificacoesEmail: Boolean(extra.receberNotificacoesEmail),
         cep: extra.cep || "",
         logradouro: extra.logradouro || "",
         complemento: extra.complemento || "",
@@ -2332,7 +2584,7 @@
     }
 
     function saveDebitos(list) {
-      safeSetLocalStorage(DEBITOS_STORAGE_KEY, JSON.stringify(list));
+      if (!safeSetLocalStorage(DEBITOS_STORAGE_KEY, JSON.stringify(list))) throw new Error("Não foi possível persistir os dados no armazenamento local.");
       updateSidebarAndKPIs(loadRecords(), loadOsRecords(), loadSolicitacoes(), loadClientes(), list);
     }
 
@@ -2351,7 +2603,7 @@
     }
 
     function saveAlteracoes(list) {
-      safeSetLocalStorage(ALTERACOES_STORAGE_KEY, JSON.stringify(list));
+      if (!safeSetLocalStorage(ALTERACOES_STORAGE_KEY, JSON.stringify(list))) throw new Error("Não foi possível persistir os dados no armazenamento local.");
     }
 
     function addAlteracao({ codigoImovel = "-", matricula = "-", campo, valorAnterior = "-", valorNovo = "-" }) {
@@ -2392,7 +2644,7 @@
     }
 
     function saveRecords(list) {
-      safeSetLocalStorage(STORAGE_KEY, JSON.stringify(list));
+      if (!safeSetLocalStorage(STORAGE_KEY, JSON.stringify(list))) throw new Error("Não foi possível persistir os dados no armazenamento local.");
       updateSidebarAndKPIs(list, loadOsRecords(), loadSolicitacoes(), loadClientes(), loadDebitos());
       populateMatriculaSelects(list);
     }
@@ -2401,19 +2653,24 @@
       try {
         const raw = localStorage.getItem(OS_STORAGE_KEY);
         if (!raw) {
-          safeSetLocalStorage(OS_STORAGE_KEY, JSON.stringify(SAMPLE_OS_DATA));
-          return [...SAMPLE_OS_DATA];
+          const routedSamples = SAMPLE_OS_DATA.map(normalizeOsRouting);
+          safeSetLocalStorage(OS_STORAGE_KEY, JSON.stringify(routedSamples));
+          return routedSamples;
         }
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [...SAMPLE_OS_DATA];
+        if (!Array.isArray(parsed)) return SAMPLE_OS_DATA.map(normalizeOsRouting);
+        const routed = parsed.map(normalizeOsRouting);
+        if (JSON.stringify(routed) !== JSON.stringify(parsed)) safeSetLocalStorage(OS_STORAGE_KEY, JSON.stringify(routed));
+        return routed;
       } catch (e) {
-        return [...SAMPLE_OS_DATA];
+        return SAMPLE_OS_DATA.map(normalizeOsRouting);
       }
     }
 
     function saveOsRecords(list) {
-      safeSetLocalStorage(OS_STORAGE_KEY, JSON.stringify(list));
-      updateSidebarAndKPIs(loadRecords(), list, loadSolicitacoes(), loadClientes(), loadDebitos());
+      const routedList = list.map(normalizeOsRouting);
+      if (!safeSetLocalStorage(OS_STORAGE_KEY, JSON.stringify(routedList))) throw new Error("Não foi possível persistir os dados no armazenamento local.");
+      updateSidebarAndKPIs(loadRecords(), routedList, loadSolicitacoes(), loadClientes(), loadDebitos());
       renderOsTable();
     }
 
@@ -2432,7 +2689,7 @@
     }
 
     function saveSolicitacoes(list) {
-      safeSetLocalStorage(SOLICITACOES_STORAGE_KEY, JSON.stringify(list));
+      if (!safeSetLocalStorage(SOLICITACOES_STORAGE_KEY, JSON.stringify(list))) throw new Error("Não foi possível persistir os dados no armazenamento local.");
       updateSidebarAndKPIs(loadRecords(), loadOsRecords(), list, loadClientes(), loadDebitos());
     }
 
@@ -2482,11 +2739,35 @@
     /* =========================================================================
        1. CADASTRO DE CLIENTES APRIMORADO (COMPLETO + BUSCA + FICHA + EDIÇÃO)
        ========================================================================= */
+    function locateClient() {
+      openCadastroClienteModal();
+      setTimeout(() => {
+        const search = document.getElementById("cliSearchFilter");
+        if (search) {
+          search.focus();
+          search.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 0);
+    }
+
     function openCadastroClienteModal(editId = null) {
       editingClienteId = editId;
       const clientes = loadClientes();
       const target = editId ? clientes.find((c) => c.idCliente === editId) : null;
       const defaultCode = target ? target.idCliente : `CLI-${Math.floor(1000 + Math.random() * 8999)}`;
+      const allProperties = loadRecords();
+      const availableNeighborhoods = [...new Set(clientes.flatMap((client) => {
+        const documentDigits = String(client.documento || "").replace(/\D/g, "");
+        const linked = allProperties.filter((property) =>
+          property.clienteId === client.idCliente ||
+          (documentDigits && String(property.documento || "").replace(/\D/g, "") === documentDigits)
+        );
+        return [client.bairro, ...linked.map((property) => property.bairro)];
+      }).map((value) => String(value || "").trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "pt-BR"));
+      const neighborhoodOptions = availableNeighborhoods
+        .map((bairro) => `<option value="${escapeHtml(bairro)}">${escapeHtml(bairro)}</option>`)
+        .join("");
 
       showModalWithActions(
         target
@@ -2569,7 +2850,7 @@
 
             <div class="field">
               <label for="cliEmail">E-mail Principal</label>
-              <input type="email" id="cliEmail" value="${escapeHtml(target?.email || "")}" placeholder="cliente@dominio.com.br" />
+              <input type="email" id="cliEmail" value="${escapeHtml(target?.email && target.email !== "-" ? target.email : "")}" placeholder="cliente@dominio.com.br" />
             </div>
 
             <div class="field">
@@ -2586,6 +2867,15 @@
                 <option value="SMS" ${target && target.canalPreferencial === "SMS" ? "selected" : ""}>SMS</option>
                 <option value="Correspondência Física" ${target && target.canalPreferencial === "Correspondência Física" ? "selected" : ""}>Correspondência Física</option>
               </select>
+            </div>
+
+            <div class="field">
+              <label for="cliNotificacoesEmail">Receber notificações SANESP por e-mail</label>
+              <select id="cliNotificacoesEmail">
+                <option value="Não" ${!target || !target.receberNotificacoesEmail ? "selected" : ""}>Não autorizado</option>
+                <option value="Sim" ${target && target.receberNotificacoesEmail ? "selected" : ""}>Sim — avisos operacionais e de atendimento</option>
+              </select>
+              <small>Usa o e-mail principal; se ausente, usa o e-mail de fatura. O sistema local registra a preferência, mas não envia mensagens automaticamente.</small>
             </div>
           </div>
         </fieldset>
@@ -2713,21 +3003,36 @@
         </fieldset>
 
         <div class="toolbar">
-          <div class="toolbar-left">
+          <div class="toolbar-left" style="flex:1;">
             <input type="text" id="cliSearchFilter" placeholder="Buscar por nome, CPF/CNPJ, matrícula ou número/código do imóvel..." oninput="renderClientesModalTable()" style="width: 310px;" />
-            <select id="cliFilterSit" onchange="renderClientesModalTable()">
-              <option value="">Todas Situações</option>
-              <option value="Ativo">Ativo</option>
-              <option value="Em Análise">Em Análise</option>
-              <option value="Restrição / Pendência Doc.">Restrição / Pendência Doc.</option>
-            </select>
+            <details class="client-advanced-filter">
+              <summary>Filtros avançados — situação cadastral e bairro</summary>
+              <div class="client-filter-controls">
+                <label class="client-filter-field" for="cliFilterSit">Situação cadastral
+                  <select id="cliFilterSit" onchange="renderClientesModalTable()">
+                    <option value="">Todas as situações</option>
+                    <option value="Ativo">Ativo</option>
+                    <option value="Em Análise">Em Análise</option>
+                    <option value="Restrição / Pendência Doc.">Restrição / Pendência Doc.</option>
+                  </select>
+                </label>
+                <label class="client-filter-field" for="cliFilterBairro">Bairro do cliente ou imóvel
+                  <select id="cliFilterBairro" onchange="renderClientesModalTable()">
+                    <option value="">Todos os bairros</option>
+                    ${neighborhoodOptions}
+                  </select>
+                </label>
+                <button class="btn btn-sm" type="button" onclick="clearClientFilters()">Limpar filtros</button>
+              </div>
+            </details>
           </div>
           <div class="toolbar-right">
-            <span style="font-size:11px; color:#444;">Total: <strong>${clientes.length}</strong> cliente(s)</span>
+            <span style="font-size:11px; color:#444;">Resultados: <strong id="clientesModalCount">${clientes.length}</strong> cliente(s)</span>
           </div>
         </div>
 
         <div class="table-wrap">
+          <div style="padding:5px 7px;font-size:11px;color:#444;background:#f4f4f4;border-bottom:1px solid #bbb;">Selecione um cliente e dê <strong>duplo clique</strong> na linha para abrir o cadastro com os dados carregados.</div>
           <table style="min-width: 820px;">
             <thead>
               <tr>
@@ -2777,16 +3082,39 @@
       document.getElementById("cliObs").value = "Imóvel recém-adquirido, necessita instalação de hidrômetro novo.";
     }
 
+    function clearClientFilters() {
+      const search = document.getElementById("cliSearchFilter");
+      const status = document.getElementById("cliFilterSit");
+      const neighborhood = document.getElementById("cliFilterBairro");
+      if (search) search.value = "";
+      if (status) status.value = "";
+      if (neighborhood) neighborhood.value = "";
+      renderClientesModalTable();
+    }
+
+    function selectClienteModalRow(idCliente) {
+      document.querySelectorAll("#clientesModalTableBody tr[data-client-id]").forEach((row) => {
+        row.classList.toggle("selected", row.dataset.clientId === idCliente);
+      });
+    }
+
+    function openSelectedClienteFromList(idCliente, event) {
+      if (event?.target?.closest("button")) return;
+      selectClienteModalRow(idCliente);
+      runClientActionWithAttention(idCliente, "edit");
+    }
+
     function renderClientesModalTable() {
       const tbody = document.getElementById("clientesModalTableBody");
       if (!tbody) return;
       const q = (document.getElementById("cliSearchFilter")?.value || "").trim();
       const sit = document.getElementById("cliFilterSit")?.value || "";
+      const bairroFilter = normalizeSearchValue(document.getElementById("cliFilterBairro")?.value || "");
       const ligacoes = loadRecords();
       const clientes = loadClientes().filter((c) => {
         const docDigits = String(c.documento || "").replace(/\D/g, "");
         const ligacoesVinculadas = ligacoes.filter((r) =>
-          docDigits && String(r.documento || "").replace(/\D/g, "") === docDigits
+          r.clienteId === c.idCliente || (docDigits && String(r.documento || "").replace(/\D/g, "") === docDigits)
         );
         const identifiers = ligacoesVinculadas.flatMap((r) => [r.matricula, r.codigoImovel, r.unidadeConsumidora]);
         const matchText = searchMatches(q, [
@@ -2794,8 +3122,13 @@
           c.whatsapp, c.bairro, c.perfilRelacionamento, ...identifiers
         ]);
         const matchSit = !sit || (c.situacaoCadastral || "Ativo") === sit;
-        return matchText && matchSit;
+        const clientNeighborhoods = [c.bairro, ...ligacoesVinculadas.map((r) => r.bairro)]
+          .map(normalizeSearchValue).filter(Boolean);
+        const matchBairro = !bairroFilter || clientNeighborhoods.includes(bairroFilter);
+        return matchText && matchSit && matchBairro;
       });
+      const count = document.getElementById("clientesModalCount");
+      if (count) count.textContent = String(clientes.length);
 
       if (!clientes.length) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:10px; color:#555;">Nenhum cliente encontrado.</td></tr>`;
@@ -2818,7 +3151,7 @@
               : `${c.perfilRelacionamento || "Titular"} • ${c.formaPagamento || "Boleto"}`;
 
           return `
-            <tr>
+            <tr data-client-id="${escapeHtml(c.idCliente)}" onclick="selectClienteModalRow('${escapeHtml(c.idCliente)}')" ondblclick="openSelectedClienteFromList('${escapeHtml(c.idCliente)}', event)" title="Duplo clique para abrir o cadastro deste cliente">
               <td><strong>${escapeHtml(c.idCliente)}</strong></td>
               <td>
                 <strong>${escapeHtml(c.nome)}</strong>
@@ -2950,6 +3283,7 @@
             <div class="ficha-cell"><strong>WhatsApp / Celular:</strong> ${escapeHtml(c.whatsapp || "-")}</div>
             <div class="ficha-cell"><strong>E-mail Principal:</strong> ${escapeHtml(c.email || "-")}</div>
             <div class="ficha-cell"><strong>E-mail Fatura Digital:</strong> ${escapeHtml(c.emailFatura || "-")} (${escapeHtml(c.faturaDigital || "Sim")})</div>
+            <div class="ficha-cell"><strong>Notificações SANESP por e-mail:</strong> ${c.receberNotificacoesEmail ? "Autorizado" : "Não autorizado"}</div>
             <div class="ficha-cell"><strong>Canal Preferencial:</strong> ${escapeHtml(c.canalPreferencial || "WhatsApp")}</div>
             <div class="ficha-cell"><strong>CEP:</strong> ${escapeHtml(c.cep || "-")}</div>
             <div class="ficha-cell full"><strong>Endereço Completo:</strong> ${escapeHtml(enderecoFull)}</div>
@@ -2983,7 +3317,7 @@
       const target = list.find((c) => c.idCliente === idCliente);
       if (!target) return;
       if (!window.confirm(`Excluir o cliente ${target.nome} (${target.idCliente})? Verifique se não há imóveis vinculados. A exclusão não pode ser desfeita.`)) return;
-      const linked = loadRecords().some((r) => String(r.documento || "").replace(/\D/g, "") === String(target.documento || "").replace(/\D/g, ""));
+      const linked = loadRecords().some((r) => r.clienteId === idCliente || String(r.documento || "").replace(/\D/g, "") === String(target.documento || "").replace(/\D/g, ""));
       if (linked) {
         showModal("Cliente vinculado", "Este cliente está associado a um imóvel por CPF/CNPJ. Atualize ou desvincule o imóvel antes de excluir o cadastro.");
         return;
@@ -3015,6 +3349,17 @@
         showModal("Documento inválido", "Informe um CPF ou CNPJ válido, com os dígitos verificadores corretos.");
         return;
       }
+      const emailPrincipal = document.getElementById("cliEmail")?.value?.trim() || "";
+      const emailFatura = document.getElementById("cliEmailFatura")?.value?.trim() || "";
+      const notificacoesEmail = document.getElementById("cliNotificacoesEmail")?.value === "Sim";
+      if ((emailPrincipal && !isValidEmailAddress(emailPrincipal)) || (emailFatura && !isValidEmailAddress(emailFatura))) {
+        showModal("E-mail inválido", "Revise os endereços informados. Use um formato como <strong>nome@dominio.com.br</strong>.");
+        return;
+      }
+      if (notificacoesEmail && !isValidEmailAddress(emailFatura || emailPrincipal)) {
+        showModal("E-mail necessário", "Para autorizar notificações SANESP por e-mail, informe um endereço válido no campo E-mail Principal ou E-mail para Fatura Digital.");
+        return;
+      }
 
       const list = loadClientes();
       const isEdit = Boolean(editingClienteId);
@@ -3026,6 +3371,14 @@
       if (duplicateCliente) {
         showModal("Cadastro duplicado", "Já existe um cliente com este código ou documento.");
         return;
+      }
+      if (isEdit) {
+        const original = list.find((c) => c.idCliente === editingClienteId);
+        const linked = loadRecords().filter((r) => r.clienteId === editingClienteId || String(r.documento || "").replace(/\D/g, "") === String(original?.documento || "").replace(/\D/g, ""));
+        if (linked.length && String(original?.documento || "").replace(/\D/g, "") !== docDigits) {
+          showModal("Documento vinculado", `O CPF/CNPJ deste cliente está associado a ${linked.length} imóvel(is)/UC(s) e não pode ser trocado diretamente. Use o fluxo <strong>Alteração de Titularidade</strong> para registrar a transferência.`);
+          return;
+        }
       }
 
       const clienteObj = {
@@ -3040,10 +3393,11 @@
         telefone: telefone || whatsapp || "-",
         whatsapp: whatsapp || telefone || "-",
         telefoneRecado: document.getElementById("cliTelefoneRecado")?.value?.trim() || "",
-        email: document.getElementById("cliEmail")?.value?.trim() || "-",
-        emailFatura: document.getElementById("cliEmailFatura")?.value?.trim() || "",
+        email: emailPrincipal || "-",
+        emailFatura,
         canalPreferencial: document.getElementById("cliCanalPreferencial")?.value || "WhatsApp",
         faturaDigital: document.getElementById("cliFaturaDigital")?.value || "Sim",
+        receberNotificacoesEmail: notificacoesEmail,
         cep: document.getElementById("cliCep")?.value?.trim() || "",
         logradouro: document.getElementById("cliLogradouro")?.value?.trim() || "",
         complemento: document.getElementById("cliComplemento")?.value?.trim() || "",
@@ -3307,7 +3661,9 @@
       const prioridade = document.getElementById("agOsPrioridade")?.value || "Normal";
       const modeloHidro = document.getElementById("agOsModeloHidro")?.value || 'Hidrômetro Velocimétrico DN 20 (3/4")';
       const serieHidro = document.getElementById("agOsSerieHidro")?.value?.trim() || "";
-      const equipe = document.getElementById("agOsEquipe")?.value || "EQUIPE-HIDRO-01";
+      const equipeSelecionada = document.getElementById("agOsEquipe")?.value || "EQUIPE-HIDRO-01";
+      const rotaInstalacao = resolveOsRouting("Instalação de Hidrômetro");
+      const equipe = normalizeOsRouting({ tipo: "Instalação de Hidrômetro", equipe: equipeSelecionada }).equipe;
       const dataAgendamento = document.getElementById("agOsData")?.value;
       const janela = document.getElementById("agOsJanela")?.value || "";
       const hora = document.getElementById("agOsHora")?.value || "";
@@ -3352,6 +3708,7 @@
           codigoImovel: `IMV-${todayIsoLocal().slice(0, 4)}-${Math.floor(100 + Math.random() * 899)}`,
           matricula,
           unidadeConsumidora: `UC-${num}`,
+          clienteId: cli.idCliente || ctx.clienteId || null,
           proprietario: cli.nome || ctx.clienteNome || contato || "Titular Cadastrado",
           titular: cli.nome || ctx.clienteNome || contato || "Titular Cadastrado",
           documento: cli.documento || ctx.clienteDocumento || "-",
@@ -3363,30 +3720,14 @@
           bairro: cli.bairro || "Centro",
           municipio: cli.municipio || "São Paulo / SP",
           coordenadas: "",
-          hidrometro: serieHidro || "AGUARDANDO-INST",
+          hidrometro: "AGUARDANDO-INST",
           economias: 1,
           consumoM3: 0,
           dataCadastro: todayIsoLocal(),
           observacoes: `Unidade criada automaticamente no agendamento da OS ${numero}.`
         };
         records.unshift(novoImovel);
-        saveRecords(records);
-        addAlteracao({
-          codigoImovel: novoImovel.codigoImovel,
-          matricula,
-          campo: "Implantação Automática de UC + Hidrômetro",
-          valorAnterior: "-",
-          valorNovo: deferSchedule
-            ? `Matrícula ${matricula} criada para OS de instalação sem agendamento`
-            : `Matrícula ${matricula} criada para instalação agendada (${formatDateBr(dataAgendamento)} às ${hora})`
-        });
-      } else {
-        // Atualiza o nº de série do hidrômetro no cadastro existente se informado
-        const idxRec = records.findIndex((r) => r.matricula === matricula);
-        if (idxRec >= 0 && serieHidro) {
-          records[idxRec].hidrometro = serieHidro;
-          saveRecords(records);
-        }
+        var newlyProvisionedRecord = novoImovel;
       }
 
       const horarioTexto = deferSchedule ? "A agendar" : (janela && janela !== "Horário Específico" ? `${hora} - ${janela}` : hora);
@@ -3398,10 +3739,15 @@
         numero,
         protocolo,
         matricula,
+        codigoImovel: newlyProvisionedRecord?.codigoImovel || ctx.codigoImovel || records.find((r) => r.matricula === matricula)?.codigoImovel || "",
+        clienteId: newlyProvisionedRecord?.clienteId || ctx.clienteId || ctx.clienteObj?.idCliente || records.find((r) => r.matricula === matricula)?.clienteId || null,
         tipo: "Instalação de Hidrômetro",
+        areaResponsavel: rotaInstalacao.area,
         prioridade,
         equipe,
         status: deferSchedule ? "Aberta" : "Agendada",
+        etapa: deferSchedule ? "Aguardando agendamento" : "Aguardando execução",
+        prazoAtendimento: slaDueDate(prioridade),
         local,
         dataAbertura: todayIsoLocal(),
         dataAgendamento: deferSchedule ? "" : dataAgendamento,
@@ -3409,13 +3755,24 @@
         contatoLocal: contatoTexto,
         dataExecucao: "",
         materiais: materiaisTexto,
+        numeroHidrometroProgramado: serieHidro,
         descricao: descricaoCompleta
       };
 
       const osList = loadOsRecords();
       osList.unshift(novaOs);
       selectedOsNumero = novaOs.numero;
-      saveOsRecords(osList);
+      saveLocalTransaction([[OS_STORAGE_KEY, osList], [STORAGE_KEY, records]]);
+      updateSidebarAndKPIs(records, osList, loadSolicitacoes(), loadClientes(), loadDebitos());
+      populateMatriculaSelects(records);
+      renderOsTable();
+      if (newlyProvisionedRecord) addAlteracao({
+        codigoImovel: newlyProvisionedRecord.codigoImovel,
+        matricula,
+        campo: "Implantação Automática de UC + Hidrômetro",
+        valorAnterior: "-",
+        valorNovo: deferSchedule ? `Matrícula ${matricula} criada para OS de instalação sem agendamento` : `Matrícula ${matricula} criada para instalação agendada (${formatDateBr(dataAgendamento)} às ${hora})`
+      });
 
       addSolicitacao({
         id: createUniqueId("SOL"),
@@ -3434,13 +3791,14 @@
       window.__pendingHidroContext = null;
       closeModal();
       setStatus(deferSchedule
-        ? `OS ${numero} de Instalação de Hidrômetro criada como aberta. O agendamento pode ser definido depois.`
-        : `OS ${numero} de Instalação de Hidrômetro agendada para ${formatDateBr(dataAgendamento)} às ${hora}.`);
+        ? `OS ${numero} criada e encaminhada para ${novaOs.areaResponsavel} / ${novaOs.equipe}. O agendamento pode ser definido depois.`
+        : `OS ${numero} agendada e encaminhada para ${novaOs.areaResponsavel} / ${novaOs.equipe}, em ${formatDateBr(dataAgendamento)} às ${hora}.`);
 
       showModalWithActions(
         deferSchedule ? "OS de Instalação de Hidrômetro Criada" : "✅ OS de Instalação de Hidrômetro Agendada",
         `
         <p><strong>Ordem de Serviço:</strong> ${escapeHtml(numero)} • <strong>Protocolo:</strong> ${escapeHtml(protocolo)}</p>
+        <p><strong>Área responsável:</strong> ${escapeHtml(novaOs.areaResponsavel)} • <strong>Equipe:</strong> ${escapeHtml(novaOs.equipe)}</p>
         <p><strong>Matrícula / UC Vinculada:</strong> ${escapeHtml(matricula)}</p>
         <p><strong>${deferSchedule ? "Agendamento" : "Dia e Horário Agendados"}:</strong> <strong>${deferSchedule ? "Pendente — OS criada como Aberta" : `${escapeHtml(formatDateBr(dataAgendamento))} às ${escapeHtml(horarioTexto)}`}</strong></p>
         <p><strong>Hidrômetro Previsto:</strong> ${escapeHtml(materiaisTexto)}</p>
@@ -3526,19 +3884,7 @@
 
               const records = loadRecords();
               const idx = records.findIndex((r) => r.matricula === matricula);
-              if (idx >= 0) {
-                const anterior = records[idx].tipoAbastecimento;
-                records[idx].tipoAbastecimento = "Água e Esgoto";
-                records[idx].situacao = "Ativo";
-                saveRecords(records);
-                addAlteracao({
-                  codigoImovel: records[idx].codigoImovel,
-                  matricula,
-                  campo: `Solicitação de Ligação de ${tipoRede}`,
-                  valorAnterior: anterior,
-                  valorNovo: `Água e Esgoto (${diametro})`
-                });
-              }
+              if (idx < 0) { showModal("Matrícula não encontrada", "Selecione uma matrícula válida antes de abrir a solicitação."); return; }
 
               const osList = loadOsRecords();
               const rec = records[idx];
@@ -3550,6 +3896,8 @@
                 prioridade: "Normal",
                 equipe,
                 status: "Aberta",
+                etapa: "Aguardando análise",
+                prioridade: "Normal",
                 local: rec ? `${rec.logradouro} - ${rec.bairro} (${rec.municipio})` : "-",
                 dataAbertura: todayIsoLocal(),
                 dataAgendamento: "",
@@ -3568,7 +3916,7 @@
                 matricula,
                 solicitante: rec ? rec.titular : "-",
                 equipe,
-                status: `OS Gerada (${numeroOs})`,
+                status: `Aguardando análise — OS ${numeroOs}`, etapa: "Aguardando análise",
                 dataHora: new Date().toLocaleString("pt-BR").slice(0, 16),
                 detalhes: `${diametro} — ${obs}`
               });
@@ -3638,6 +3986,7 @@
                 showModal("Atenção", "Informe o <strong>Novo Responsável Financeiro</strong> e o <strong>CPF/CNPJ</strong>.");
                 return;
               }
+              if (!isValidCpfCnpj(novoDoc)) { showModal("Documento inválido", "Informe CPF/CNPJ válido para a transferência de responsabilidade."); return; }
 
               const list = loadRecords();
               const idx = list.findIndex((r) => r.matricula === mat);
@@ -3739,17 +4088,6 @@
               if (idx < 0) return;
 
               const sitAnterior = records[idx].situacao;
-              if (acao === "Ativar e Gerar OS") {
-                records[idx].situacao = "Ativo";
-                saveRecords(records);
-                addAlteracao({
-                  codigoImovel: records[idx].codigoImovel,
-                  matricula: mat,
-                  campo: "Situação da Ligação (Religação de Água)",
-                  valorAnterior: sitAnterior,
-                  valorNovo: `Ativo — ${motivo}`
-                });
-              }
 
               const prot = `PROT-${todayIsoLocal().replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 8999)}`;
               const osNum = `OS-2026-${Math.floor(1000 + Math.random() * 8999)}`;
@@ -3762,6 +4100,8 @@
                 prioridade: "Normal",
                 equipe,
                 status: "Aberta",
+                etapa: "Aguardando agendamento",
+                prazoAtendimento: slaDueDate("Normal"),
                 local: `${records[idx].logradouro} - ${records[idx].bairro} (${records[idx].municipio})`,
                 dataAbertura: todayIsoLocal(),
                 dataAgendamento: "",
@@ -3780,7 +4120,7 @@
                 matricula: mat,
                 solicitante: records[idx].titular,
                 equipe,
-                status: `OS Gerada (${osNum})`,
+                status: `OS Aberta (${osNum}) — situação permanece ${sitAnterior} até execução`,
                 dataHora: new Date().toLocaleString("pt-BR").slice(0, 16),
                 detalhes: motivo
               });
@@ -3851,16 +4191,6 @@
               if (idx < 0) return;
 
               const sitAnterior = records[idx].situacao;
-              records[idx].situacao = novaSit;
-              saveRecords(records);
-
-              addAlteracao({
-                codigoImovel: records[idx].codigoImovel,
-                matricula: mat,
-                campo: "Situação da Ligação (Corte / Suspensão)",
-                valorAnterior: sitAnterior,
-                valorNovo: `${novaSit} — ${motivo}`
-              });
 
               const prot = `PROT-${todayIsoLocal().replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 8999)}`;
               const osNum = `OS-2026-${Math.floor(1000 + Math.random() * 8999)}`;
@@ -3873,6 +4203,8 @@
                 prioridade: "Normal",
                 equipe,
                 status: "Aberta",
+                etapa: "Aguardando agendamento",
+                prazoAtendimento: slaDueDate("Normal"),
                 local: `${records[idx].logradouro} - ${records[idx].bairro} (${records[idx].municipio})`,
                 dataAbertura: todayIsoLocal(),
                 dataAgendamento: "",
@@ -3880,7 +4212,7 @@
                 contatoLocal: records[idx].titular,
                 dataExecucao: "",
                 materiais: "1x Lacre de bloqueio",
-                descricao: `${novaSit}: ${motivo}`
+                descricao: `Situação solicitada: ${novaSit}. Motivo: ${motivo}`
               });
               saveOsRecords(osList);
 
@@ -3891,7 +4223,7 @@
                 matricula: mat,
                 solicitante: records[idx].titular,
                 equipe,
-                status: `${novaSit} (${osNum})`,
+                status: `OS Aberta (${osNum}) — situação atual: ${sitAnterior}`,
                 dataHora: new Date().toLocaleString("pt-BR").slice(0, 16),
                 detalhes: `${novaSit} — ${motivo}`
               });
@@ -3899,7 +4231,7 @@
               selectedMatricula = mat;
               renderTable();
               closeModal();
-              setStatus(`Situação da matrícula ${mat} alterada para ${novaSit} (${osNum}).`);
+              setStatus(`OS ${osNum} aberta para ${novaSit}; o cadastro só mudará quando a execução for marcada como concluída.`);
             }
           },
           { label: "Cancelar", className: "btn", onClick: closeModal }
@@ -4163,6 +4495,19 @@
         rate: Math.max(0, Number(r.rate) || 0)
       }));
 
+      if (!cleanList.length || cleanList.some((r) => !Number.isFinite(r.rate) || r.rate < 0 || (r.limit !== null && (!Number.isFinite(r.limit) || r.limit <= 0)))) {
+        showModal("Faixas inválidas", "Informe tarifas não negativas e limites positivos válidos."); return;
+      }
+      if (cleanList[cleanList.length - 1].limit !== null) {
+        showModal("Faixa final incompleta", "A última faixa precisa ser sem limite superior para cobrir qualquer consumo acima das faixas anteriores."); return;
+      }
+      if (cleanList.slice(0, -1).some((r) => r.limit === null) || cleanList.filter((r) => r.limit === null).length > 1) {
+        showModal("Faixas inválidas", "Somente a última faixa pode não ter limite superior."); return;
+      }
+      const finiteLimits = cleanList.filter((r) => r.limit !== null).map((r) => r.limit);
+      if (finiteLimits.some((limit, i) => i > 0 && limit <= finiteLimits[i - 1])) {
+        showModal("Faixas fora de ordem", "Os limites das faixas devem ser crescentes e sem repetição."); return;
+      }
       TARIFF_BRACKETS[cat] = cleanList;
       saveTariffBrackets(TARIFF_BRACKETS);
       renderTariffEditor();
@@ -4270,13 +4615,41 @@
     }
 
     /* Histórico de Atendimento */
+    function selectAtendimentoHistoryRow(index) {
+      document.querySelectorAll("#atendimentoHistoryTableBody tr[data-atendimento-index]").forEach((row) => {
+        row.classList.toggle("selected", Number(row.dataset.atendimentoIndex) === index);
+      });
+    }
+
+    function openAtendimentoHistoryRecord(index, event) {
+      if (event?.target?.closest("button")) return;
+      selectAtendimentoHistoryRow(index);
+      const atendimento = loadSolicitacoes()[index];
+      if (!atendimento) return;
+      const records = loadRecords();
+      const ligacao = records.find((r) => r.matricula === atendimento.matricula);
+      const doc = String(ligacao?.documento || "").replace(/\D/g, "");
+      const cliente = (ligacao?.clienteId && loadClientes().find((c) => c.idCliente === ligacao.clienteId))
+        || (doc && loadClientes().find((c) => String(c.documento || "").replace(/\D/g, "") === doc))
+        || loadClientes().find((c) => normalizeSearchValue(c.nome) === normalizeSearchValue(atendimento.solicitante));
+      if (cliente) {
+        runClientActionWithAttention(cliente.idCliente, "edit");
+        return;
+      }
+      showModalWithActions(
+        `Atendimento ${escapeHtml(atendimento.protocolo || "")}`,
+        `<p><strong>Tipo:</strong> ${escapeHtml(atendimento.tipo || "-")}</p><p><strong>Matrícula:</strong> ${escapeHtml(atendimento.matricula || "-")}</p><p><strong>Solicitante:</strong> ${escapeHtml(atendimento.solicitante || "-")}</p><p><strong>Equipe:</strong> ${escapeHtml(atendimento.equipe || "-")}</p><p><strong>Data/hora:</strong> ${escapeHtml(atendimento.dataHora || "-")}</p><p><strong>Status:</strong> ${escapeHtml(atendimento.status || "-")}</p><p><strong>Detalhes:</strong> ${escapeHtml(atendimento.detalhes || "-")}</p><p>Não há cadastro de cliente vinculado a este atendimento.</p>`,
+        [{ label: "Fechar", className: "btn", onClick: closeModal }]
+      );
+    }
+
     function openHistoricoAtendimentoModal() {
       const list = loadSolicitacoes();
       const rowsHtml = list.length
         ? list
             .map(
-              (s) => `
-              <tr>
+              (s, index) => `
+              <tr data-atendimento-index="${index}" onclick="selectAtendimentoHistoryRow(${index})" ondblclick="openAtendimentoHistoryRecord(${index}, event)" title="Duplo clique para carregar o cliente vinculado e abrir seu cadastro">
                 <td><strong>${escapeHtml(s.protocolo)}</strong></td>
                 <td>${escapeHtml(s.tipo)}</td>
                 <td>${escapeHtml(s.matricula)}</td>
@@ -4294,6 +4667,7 @@
         `Histórico de Atendimento (${list.length})`,
         `
         <p style="margin-top:0;">Histórico de atendimentos, agendamentos de hidrômetro, solicitações de ligação, alterações de titularidade e cortes/religações.</p>
+        <p style="font-size:11px;color:#444;">Selecione uma linha e dê <strong>duplo clique</strong> para abrir o cadastro do cliente vinculado e carregar seus dados. Se não houver vínculo, serão exibidos os detalhes do atendimento.</p>
         <div class="table-wrap">
           <table style="min-width: 720px;">
             <thead>
@@ -4308,7 +4682,7 @@
                 <th>Detalhes</th>
               </tr>
             </thead>
-            <tbody>${rowsHtml}</tbody>
+            <tbody id="atendimentoHistoryTableBody">${rowsHtml}</tbody>
           </table>
         </div>
         `,
@@ -4373,42 +4747,26 @@
                 showModal("Atenção", "Informe o <strong>Novo Titular</strong> e o <strong>Novo CPF ou CNPJ</strong>.");
                 return;
               }
+              if (!isValidCpfCnpj(novoDoc)) { showModal("Documento inválido", "Informe CPF/CNPJ válido para a transferência de titularidade."); return; }
 
               const list = loadRecords();
               const idx = list.findIndex((r) => r.matricula === mat);
               if (idx < 0) return;
 
-              const anteriorNome = list[idx].titular;
-              list[idx].titular = novoNome;
-              list[idx].documento = novoDoc;
-              saveRecords(list);
-              ensureClienteExists(novoNome, novoDoc, "Titular");
-
-              addAlteracao({
-                codigoImovel: list[idx].codigoImovel,
-                matricula: mat,
-                campo: "Titularidade",
-                valorAnterior: anteriorNome,
-                valorNovo: `${novoNome} (${novoDoc}) — ${motivo}`
-              });
-
-              const prot = `PROT-${todayIsoLocal().replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 8999)}`;
-              addSolicitacao({
-                id: createUniqueId("SOL"),
-                protocolo: prot,
-                tipo: "Alteração de Titularidade",
-                matricula: mat,
-                solicitante: novoNome,
-                equipe: "RELACIONAMENTO-URM",
-                status: "Concluída",
-                dataHora: new Date().toLocaleString("pt-BR").slice(0, 16),
-                detalhes: `De "${anteriorNome}" para "${novoNome}" (${novoDoc}) — ${motivo}`
-              });
-
+              const snapshot = list[idx];
+              const osList = loadOsRecords();
+              const numero = `OS-${todayIsoLocal().slice(0,4)}-${Math.floor(1000 + Math.random()*8999)}`;
+              const protocolo = `PROT-${todayIsoLocal().replace(/-/g,"")}-${Math.floor(1000 + Math.random()*8999)}`;
+              if (osList.some((o) => o.numero === numero || o.protocolo === protocolo)) { showModal("Identificador repetido", "Gere novamente a solicitação."); return; }
+              osList.unshift({ numero, protocolo, matricula: mat, tipo: "Alteração de Titularidade", prioridade: "Normal", equipe: "RELACIONAMENTO-URM", status: "Aberta", etapa: "Aguardando análise", prazoAtendimento: slaDueDate("Normal"), local: `${snapshot.logradouro} - ${snapshot.bairro} (${snapshot.municipio})`, dataAbertura: todayIsoLocal(), dataAgendamento: "", horarioAgendamento: "", contatoLocal: snapshot.titular, dataExecucao: "", materiais: "Conferência documental", descricao: motivo, dadosTitularidade: { nome: novoNome, documento: novoDoc, titularAnterior: snapshot.titular, documentoAnterior: snapshot.documento, motivo } });
+              const solicitudes = loadSolicitacoes();
+              solicitudes.unshift({ id: createUniqueId("SOL"), protocolo, tipo: "Pedido de Alteração de Titularidade", matricula: mat, solicitante: novoNome, equipe: "RELACIONAMENTO-URM", status: "Aguardando análise documental", etapa: "Aguardando análise", dataHora: new Date().toLocaleString("pt-BR").slice(0,16), detalhes: `${snapshot.titular} → ${novoNome} • ${motivo}` });
+              saveLocalTransaction([[OS_STORAGE_KEY, osList], [SOLICITACOES_STORAGE_KEY, solicitudes]]);
+              renderOsTable();
               selectedMatricula = mat;
               renderTable();
               closeModal();
-              setStatus(`Titularidade da matrícula ${mat} atualizada para ${novoNome}.`);
+              setStatus(`Pedido de titularidade da matrícula ${mat} registrado para análise. O cadastro só muda após conferência e conclusão da OS ${numero}.`);
             }
           },
           { label: "Cancelar", className: "btn", onClick: closeModal }
@@ -4447,6 +4805,15 @@
             <input type="text" id="endAtualResumo" readonly value="${escapeHtml(`${target.logradouro} - ${target.bairro} (${target.municipio}) • CEP ${target.cep} • Coord: ${target.coordenadas || "-"}`)}" />
           </div>
           <div class="field">
+            <label for="endNovoCodigoImovel">Código do imóvel</label>
+            <div class="inline-group"><input type="text" id="endNovoCodigoImovel" value="${escapeHtml(target.codigoImovel || "")}" /><button class="btn" type="button" onclick="generateCodigoImovel('endNovoCodigoImovel')">Gerar novo</button></div>
+          </div>
+          <div class="field">
+            <label for="endNovaMatricula">Matrícula</label>
+            <div class="inline-group"><input type="text" id="endNovaMatricula" value="${escapeHtml(target.matricula || "")}" /><button class="btn" type="button" onclick="generateMatricula('endNovaMatricula')">Gerar nova</button></div>
+          </div>
+          <div class="field" style="grid-column: span 2;color:#875e16;font-size:11px;">A matrícula ou o código só serão trocados se o endereço também for alterado. OS, solicitações e débitos vinculados serão atualizados para manter o vínculo.</div>
+          <div class="field">
             <label for="endNovoCep">Novo CEP <span class="req">*</span></label>
             <div class="inline-group">
               <input type="text" id="endNovoCep" value="${escapeHtml(target.cep)}" placeholder="00000-000" />
@@ -4482,8 +4849,10 @@
               const novoLogradouro = document.getElementById("endNovoLogradouro").value.trim();
               const novoMunicipio = document.getElementById("endNovoMunicipio").value.trim();
               const novasCoords = document.getElementById("endNovasCoords").value.trim();
+              const novoCodigoImovel = document.getElementById("endNovoCodigoImovel").value.trim();
+              const novaMatricula = document.getElementById("endNovaMatricula").value.trim();
 
-              if (!novoCep || !novoBairro || !novoLogradouro || !novoMunicipio) {
+              if (!novoCep || !novoBairro || !novoLogradouro || !novoMunicipio || !novoCodigoImovel || !novaMatricula) {
                 showModal("Atenção", "Preencha <strong>CEP</strong>, <strong>Logradouro</strong>, <strong>Bairro</strong> e <strong>Município/UF</strong>.");
                 return;
               }
@@ -4492,26 +4861,56 @@
               const idx = list.findIndex((r) => r.matricula === mat);
               if (idx < 0) return;
 
-              const endAnterior = `${list[idx].logradouro} - ${list[idx].bairro} (${list[idx].coordenadas || "sem coord."})`;
+              const oldRecord = { ...list[idx] };
+              const oldAddressParts = [String(oldRecord.cep || "").replace(/\D/g, ""), oldRecord.logradouro, oldRecord.bairro, oldRecord.municipio];
+              const newAddressParts = [String(novoCep || "").replace(/\D/g, ""), novoLogradouro, novoBairro, novoMunicipio];
+              const addressChanged = newAddressParts.some((value, i) =>
+                String(value || "").trim().toLocaleLowerCase("pt-BR") !== String(oldAddressParts[i] || "").trim().toLocaleLowerCase("pt-BR")
+              );
+              const identityChanged = novoCodigoImovel !== (oldRecord.codigoImovel || "") || novaMatricula !== oldRecord.matricula;
+              if (identityChanged && !addressChanged) {
+                showModal("Mudança de endereço necessária", "A matrícula ou o código só podem ser alterados quando esta operação também registrar uma mudança real de endereço.");
+                return;
+              }
+              const duplicateMatricula = list.some((r) => r.matricula === novaMatricula && r.matricula !== mat);
+              const duplicateCodigo = list.some((r) => r.codigoImovel === novoCodigoImovel && r.matricula !== mat);
+              if (duplicateMatricula || duplicateCodigo) {
+                showModal("Identificador já utilizado", "A nova matrícula ou o novo código já pertence a outro imóvel. Gere ou informe identificadores exclusivos.");
+                return;
+              }
+
+              const endAnterior = `${oldRecord.logradouro} - ${oldRecord.bairro} (${oldRecord.municipio}) • CEP ${oldRecord.cep}`;
               list[idx].cep = novoCep;
               list[idx].logradouro = novoLogradouro;
               list[idx].bairro = novoBairro;
               list[idx].municipio = novoMunicipio;
               list[idx].coordenadas = novasCoords || list[idx].coordenadas;
+              list[idx].codigoImovel = novoCodigoImovel;
+              list[idx].matricula = novaMatricula;
+              if (editingOriginalMatricula === mat) editingOriginalMatricula = novaMatricula;
               saveRecords(list);
+              if (identityChanged) remapLinkedIdentity(mat, novaMatricula, oldRecord.codigoImovel || "", novoCodigoImovel);
 
               addAlteracao({
-                codigoImovel: list[idx].codigoImovel,
-                matricula: mat,
-                campo: "Endereço e Coordenadas",
-                valorAnterior: endAnterior,
-                valorNovo: `${novoLogradouro} - ${novoBairro} (${novoMunicipio}) [${novasCoords || "-"}]`
+                codigoImovel: novoCodigoImovel,
+                matricula: novaMatricula,
+                campo: identityChanged ? "Mudança de Endereço e Reemissão de Identificadores" : "Endereço e Coordenadas",
+                valorAnterior: `${endAnterior} • Código ${oldRecord.codigoImovel || "-"} • Matrícula ${mat}`,
+                valorNovo: `${novoLogradouro} - ${novoBairro} (${novoMunicipio}) • CEP ${novoCep} • Código ${novoCodigoImovel} • Matrícula ${novaMatricula}`
               });
 
-              selectedMatricula = mat;
+              selectedMatricula = novaMatricula;
               renderTable();
               closeModal();
-              setStatus(`Endereço da matrícula ${mat} atualizado para ${novoLogradouro} - ${novoBairro}.`);
+              if (editingOriginalMatricula === novaMatricula) {
+                document.getElementById("codigoImovel").value = novoCodigoImovel;
+                document.getElementById("matricula").value = novaMatricula;
+                document.getElementById("cep").value = novoCep;
+                document.getElementById("logradouro").value = novoLogradouro;
+                document.getElementById("bairro").value = novoBairro;
+                document.getElementById("municipio").value = novoMunicipio;
+              }
+              setStatus(`Endereço da matrícula ${novaMatricula} atualizado para ${novoLogradouro} - ${novoBairro}.`);
             }
           },
           { label: "Cancelar", className: "btn", onClick: closeModal }
@@ -4519,11 +4918,24 @@
       );
     }
 
+    function remapLinkedIdentity(oldMatricula, newMatricula, oldCodigo, newCodigo) {
+      const updateItems = (items) => items.map((item) => ({
+        ...item,
+        ...(item.matricula === oldMatricula ? { matricula: newMatricula } : {}),
+        ...(item.codigoImovel === oldCodigo && oldCodigo ? { codigoImovel: newCodigo } : {})
+      }));
+      saveOsRecords(updateItems(loadOsRecords()));
+      saveSolicitacoes(updateItems(loadSolicitacoes()));
+      saveDebitos(updateItems(loadDebitos()));
+    }
+
     function syncEnderecoAtual() {
       const mat = document.getElementById("endMatricula")?.value;
       const rec = loadRecords().find((r) => r.matricula === mat);
       if (!rec) return;
       document.getElementById("endAtualResumo").value = `${rec.logradouro} - ${rec.bairro} (${rec.municipio}) • CEP ${rec.cep} • Coord: ${rec.coordenadas || "-"}`;
+      document.getElementById("endNovoCodigoImovel").value = rec.codigoImovel || "";
+      document.getElementById("endNovaMatricula").value = rec.matricula;
       document.getElementById("endNovoCep").value = rec.cep;
       document.getElementById("endNovoLogradouro").value = rec.logradouro;
       document.getElementById("endNovoBairro").value = rec.bairro;
@@ -4596,9 +5008,16 @@
       }
     }
 
-    function generateCodigoImovel() {
-      const code = `IMV-2026-${Math.floor(100 + Math.random() * 899)}`;
-      document.getElementById("codigoImovel").value = code;
+    function generateCodigoImovel(targetId = "codigoImovel") {
+      if (targetId === "codigoImovel" && editingOriginalMatricula) {
+        showModal("Identificador protegido", "O código do imóvel não pode ser trocado depois de associado ao cliente. Use a opção <strong>Alteração de Endereço</strong> para solicitar uma nova identificação junto com a mudança de endereço.");
+        return;
+      }
+      const current = loadRecords().map((r) => r.codigoImovel).filter(Boolean);
+      let code;
+      do { code = `IMV-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 899)}`; } while (current.includes(code));
+      const field = document.getElementById(targetId);
+      if (field) field.value = code;
       setStatus(`Código do imóvel sugerido: ${code}`);
     }
 
@@ -4608,11 +5027,21 @@
       setStatus(`Unidade consumidora gerada: ${uc}`);
     }
 
-    function generateMatricula() {
-      const num = Math.floor(100000 + Math.random() * 899999);
-      const dv = Math.floor(Math.random() * 9);
-      document.getElementById("matricula").value = `${num}-${dv}`;
-      setStatus(`Matrícula sugerida: ${num}-${dv}`);
+    function generateMatricula(targetId = "matricula") {
+      if (targetId === "matricula" && editingOriginalMatricula) {
+        showModal("Identificador protegido", "A matrícula não pode ser trocada depois de associada ao cliente. Use a opção <strong>Alteração de Endereço</strong> para solicitar uma nova identificação junto com a mudança de endereço.");
+        return;
+      }
+      const current = loadRecords().map((r) => r.matricula).filter(Boolean);
+      let matricula;
+      do {
+        const num = Math.floor(100000 + Math.random() * 899999);
+        const dv = Math.floor(Math.random() * 9);
+        matricula = `${num}-${dv}`;
+      } while (current.includes(matricula));
+      const field = document.getElementById(targetId);
+      if (field) field.value = matricula;
+      setStatus(`Matrícula sugerida: ${matricula}`);
     }
 
     function generateHidrometro() {
@@ -4621,32 +5050,6 @@
       setStatus(`Nº de hidrômetro gerado: ${code}`);
     }
 
-    function fillSampleCoords() {
-      document.getElementById("coordenadas").value = "-23.550520, -46.633308";
-      setStatus("Coordenadas geográficas de referência preenchidas.");
-    }
-
-    function fillDemoLigacao() {
-      generateCodigoImovel();
-      generateMatricula();
-      generateUnidadeConsumidora();
-      fillSampleCoords();
-      document.getElementById("proprietario").value = "Construtora Horizonte Paulista Ltda";
-      document.getElementById("titular").value = "Residencial Jardim das Acácias";
-      document.getElementById("documento").value = "28.419.003/0001-44";
-      document.getElementById("categoria").value = "Residencial";
-      document.getElementById("tipoAbastecimento").value = "Água e Esgoto";
-      document.getElementById("situacao").value = "Em Implantação";
-      document.getElementById("cep").value = "01451-000";
-      document.getElementById("logradouro").value = "Rua Henrique Schaumann, 350";
-      document.getElementById("bairro").value = "Pinheiros";
-      document.getElementById("municipio").value = "São Paulo / SP";
-      document.getElementById("hidrometro").value = "";
-      document.getElementById("economias").value = 2;
-      document.getElementById("consumoM3").value = 0;
-      document.getElementById("observacoes").value = "Cadastro de imóvel e unidade consumidora aguardando instalação de hidrômetro.";
-      setStatus("Campos preenchidos com dados de exemplo.");
-    }
 
     function generateOsNumber() {
       const seq = Math.floor(1000 + Math.random() * 8999);
@@ -4793,6 +5196,26 @@
       formatCepInput(document.getElementById("cep"));
     });
 
+    function setIdentityFieldsLocked(locked) {
+      const config = [
+        ["codigoImovel", "btnGerarCodigoImovel"],
+        ["matricula", "btnGerarMatricula"]
+      ];
+      config.forEach(([fieldId, buttonId]) => {
+        const field = document.getElementById(fieldId);
+        const button = document.getElementById(buttonId);
+        if (field) {
+          field.readOnly = Boolean(locked);
+          field.classList.toggle("identity-locked", Boolean(locked));
+          field.title = locked ? "Identificador protegido; alteração somente no fluxo de mudança de endereço." : "";
+        }
+        if (button) {
+          button.disabled = Boolean(locked);
+          button.title = locked ? "Identificador protegido; use Alteração de Endereço." : "Gerar identificador";
+        }
+      });
+    }
+
     function resetForm() {
       document.getElementById("ligacaoForm").reset();
       document.getElementById("municipio").value = "São Paulo / SP";
@@ -4801,6 +5224,7 @@
       document.getElementById("consumoM3").value = 0;
       document.getElementById("dataCadastro").value = todayIsoLocal();
       editingOriginalMatricula = null;
+      setIdentityFieldsLocked(false);
       document.getElementById("editIndicator").textContent = "Modo: Novo Registro";
       setStatus("Formulário de imóvel e unidade consumidora limpo.");
     }
@@ -4833,11 +5257,29 @@
         observacoes: document.getElementById("observacoes").value.trim()
       };
 
+      if (isNewRecord) {
+        record.situacao = "Em Implantação";
+        if (!record.hidrometro || record.hidrometro === "SEM-HD") record.hidrometro = "AGUARDANDO-INST";
+      }
+
       if (!isValidCpfCnpj(record.documento)) {
         showModal("Documento inválido", "Informe um CPF ou CNPJ válido, com os dígitos verificadores corretos.");
         return;
       }
       const records = loadRecords();
+      if (!isNewRecord) {
+        const original = records.find((r) => r.matricula === editingOriginalMatricula);
+        if (!original || record.matricula !== original.matricula || record.codigoImovel !== original.codigoImovel) {
+          showModal("Identificador protegido", "Matrícula e código do imóvel são permanentes após a associação ao cliente. Para alterá-los, registre uma <strong>mudança de endereço</strong> pelo fluxo específico.");
+          return;
+        }
+      }
+      const selectedClientId = document.getElementById("selectClienteParaImovel")?.value || "";
+      const selectedClient = selectedClientId ? loadClientes().find((c) => c.idCliente === selectedClientId) : null;
+      if (selectedClient && String(selectedClient.documento || "").replace(/\D/g, "") !== String(record.documento || "").replace(/\D/g, "")) {
+        showModal("Cliente e documento incompatíveis", "O cliente selecionado tem CPF/CNPJ diferente do documento informado no imóvel. Importe os dados do cliente ou corrija a seleção antes de salvar.");
+        return;
+      }
       const duplicate = records.find((r) => r.matricula === record.matricula && r.matricula !== editingOriginalMatricula);
       const duplicateCode = records.find((r) => r.codigoImovel && r.codigoImovel === record.codigoImovel && r.matricula !== editingOriginalMatricula);
       const duplicateUc = records.find((r) => r.unidadeConsumidora && r.unidadeConsumidora === record.unidadeConsumidora && r.matricula !== editingOriginalMatricula);
@@ -4884,15 +5326,51 @@
         municipio: record.municipio,
         categoriaPredominante: record.categoria
       });
-
-      saveRecords(records);
+      record.clienteId = selectedClient?.idCliente || cliTitular?.idCliente || cliProprietario?.idCliente || null;
+      const savedRecordIndex = records.findIndex((r) => r.matricula === record.matricula);
+      if (savedRecordIndex >= 0) records[savedRecordIndex].clienteId = record.clienteId;
+      let adoptedInstallWorkflow = false;
+      let installationAlreadyCompleted = false;
+      let linkedOsList = loadOsRecords();
+      let linkedSolicitacoes = loadSolicitacoes();
+      if (isNewRecord && record.clienteId) {
+        const provisional = records.find((r) => r.matricula !== record.matricula && r.clienteId === record.clienteId && (String(r.observacoes || "").startsWith("Unidade criada automaticamente no agendamento da OS") || (r.situacao === "Em Implantação" && r.hidrometro === "AGUARDANDO-INST")));
+        if (provisional) {
+          const oldMatricula = provisional.matricula;
+          records.splice(records.indexOf(provisional), 1);
+          const relatedInstallations = linkedOsList.filter((o) => o.matricula === oldMatricula && /instalação de hidrômetro/i.test(o.tipo));
+          installationAlreadyCompleted = relatedInstallations.some((o) => o.status === "Concluída");
+          adoptedInstallWorkflow = installationAlreadyCompleted || relatedInstallations.some((o) => !["Concluída", "Cancelada"].includes(o.status));
+          if (installationAlreadyCompleted) {
+            record.situacao = "Ativo";
+            record.hidrometro = provisional.hidrometro || relatedInstallations.find((o) => o.status === "Concluída")?.numeroHidrometroInstalado || "INSTALADO";
+            record.leituraInicialHidrometro = provisional.leituraInicialHidrometro;
+            record.leituraAtual = provisional.leituraAtual ?? provisional.leituraInicialHidrometro ?? 0;
+            record.consumoM3 = Number(provisional.consumoM3) || 0;
+            record.dataInstalacaoHidrometro = provisional.dataInstalacaoHidrometro || "";
+            record.dataUltimaLeitura = provisional.dataUltimaLeitura || provisional.dataInstalacaoHidrometro || "";
+            record.historicoLeituras = Array.isArray(provisional.historicoLeituras) ? provisional.historicoLeituras : [];
+          }
+          linkedOsList = linkedOsList.map((o) => o.matricula === oldMatricula ? { ...o, matricula: record.matricula, codigoImovel: record.codigoImovel, clienteId: record.clienteId, local: `${record.logradouro} - ${record.bairro} (${record.municipio})`, contatoLocal: record.titular } : o);
+          linkedSolicitacoes = linkedSolicitacoes.map((s) => s.matricula === oldMatricula ? { ...s, matricula: record.matricula } : s);
+          addAlteracao({ codigoImovel: record.codigoImovel, matricula: record.matricula, campo: "Vínculo de OS provisória ao imóvel definitivo", valorAnterior: oldMatricula, valorNovo: `${record.matricula} — OS e histórico vinculados ao cadastro do imóvel` });
+        }
+      }
+      saveLocalTransaction([[STORAGE_KEY, records], [OS_STORAGE_KEY, linkedOsList], [SOLICITACOES_STORAGE_KEY, linkedSolicitacoes]]);
+      populateMatriculaSelects(records);
+      updateSidebarAndKPIs(records, linkedOsList, linkedSolicitacoes, loadClientes(), loadDebitos());
+      renderTable();
       selectedMatricula = record.matricula;
       resetForm();
       activateTab("consulta");
 
       // Se for um novo cadastro, abre automaticamente o popup para agendar dia e horário da OS de Instalação de Hidrômetro
-      if (isNewRecord) {
-        const cliRef = cliTitular || cliProprietario;
+      if (isNewRecord && adoptedInstallWorkflow) {
+        updateSidebarAndKPIs(records, linkedOsList, linkedSolicitacoes, loadClientes(), loadDebitos());
+        renderOsTable();
+        showModal("Fluxo de instalação vinculado ao imóvel", `A OS de instalação já criada para este cliente foi vinculada ao imóvel definitivo <strong>${escapeHtml(record.codigoImovel)}</strong>, matrícula <strong>${escapeHtml(record.matricula)}</strong>. Protocolo, equipe e agenda foram preservados.${installationAlreadyCompleted ? " A execução concluída, o hidrômetro e a leitura inicial também foram associados; a ligação permanece ativa." : " Não foi criada uma OS duplicada."}`);
+      } else if (isNewRecord) {
+        const cliRef = selectedClient || cliTitular || cliProprietario;
         openAgendarInstalacaoHidrometroModal({
           origem: "Novo Cadastro de Imóvel / UC",
           matricula: record.matricula,
@@ -5259,7 +5737,13 @@
         contatoLocal: document.getElementById("osContatoLocal")?.value?.trim() || "",
         dataExecucao: document.getElementById("osDataExecucao").value || "",
         materiais: document.getElementById("osMateriais").value.trim() || "Nenhum material registrado",
-        descricao: document.getElementById("osDescricao").value.trim()
+        descricao: document.getElementById("osDescricao").value.trim(),
+        etapa: document.getElementById("osEtapa")?.value || "Aguardando análise",
+        prazoAtendimento: slaDueDate(document.getElementById("osPrioridade").value),
+        resultadoExecucao: document.getElementById("osResultadoExecucao")?.value?.trim() || "",
+        comprovante: document.getElementById("osComprovante")?.value?.trim() || "",
+        numeroHidrometroInstalado: document.getElementById("osHidrometroInstalado")?.value?.trim() || "",
+        leituraInicial: document.getElementById("osLeituraInicial")?.value === "" ? null : Number(document.getElementById("osLeituraInicial").value)
       };
       openFichaOsModal(formOs);
     }
@@ -5397,7 +5881,15 @@
       document.getElementById("observacoes").value = rec.observacoes || "";
 
       editingOriginalMatricula = rec.matricula;
-      document.getElementById("editIndicator").textContent = `Modo: Editando ${rec.codigoImovel || ""} (${rec.matricula})`;
+      setIdentityFieldsLocked(true);
+      const clienteSelect = document.getElementById("selectClienteParaImovel");
+      if (clienteSelect) {
+        const cli = rec.clienteId
+          ? loadClientes().find((c) => c.idCliente === rec.clienteId)
+          : loadClientes().find((c) => c.documento === rec.documento);
+        clienteSelect.value = cli?.idCliente || "";
+      }
+      document.getElementById("editIndicator").textContent = `Modo: Editando ${rec.codigoImovel || ""} (${rec.matricula}) — identificadores protegidos`;
       activateTab("cadastro");
       setStatus(`Editando imóvel ${rec.codigoImovel || ""} — matrícula ${rec.matricula}.`);
     }
@@ -5410,6 +5902,8 @@
       const list = loadRecords();
       const target = list.find((r) => r.matricula === selectedMatricula);
       if (!target) return;
+      const hasLinks = loadOsRecords().some((x) => x.matricula === target.matricula) || loadSolicitacoes().some((x) => x.matricula === target.matricula) || loadDebitos().some((x) => x.matricula === target.matricula) || loadAlteracoes().some((x) => x.matricula === target.matricula);
+      if (hasLinks) { showModal("Imóvel com histórico vinculado", "Este imóvel possui OS, atendimentos, débitos ou alterações vinculadas. Não é permitido excluir e perder o histórico; inative o cadastro ou regularize as referências primeiro."); return; }
       const ok = window.confirm(`Excluir o imóvel ${target.codigoImovel || ""} / matrícula ${target.matricula}? A exclusão não pode ser desfeita. Faça um backup antes de continuar.`);
       if (!ok) return;
       const updated = list.filter((r) => r.matricula !== selectedMatricula);
@@ -5430,6 +5924,11 @@
     function openFaturaFromSelected() {
       if (!selectedMatricula) {
         showModal("Aviso", "Selecione uma matrícula na tabela para visualizar a prévia de fatura.");
+        return;
+      }
+      const record = loadRecords().find((r) => r.matricula === selectedMatricula);
+      if (!record || record.situacao !== "Ativo" || !record.hidrometro || ["SEM-HD", "AGUARDANDO-INST"].includes(record.hidrometro)) {
+        showModal("Faturamento ainda indisponível", "O imóvel só fica liberado para leitura e faturamento após a conclusão da OS de instalação, com hidrômetro e leitura inicial registrados.");
         return;
       }
       activateTab("hidrometro");
@@ -5456,14 +5955,23 @@
         const sel = document.getElementById(id);
         if (!sel) return;
         const current = sel.value;
+        const eligible = id === "leituraMatricula"
+          ? list.filter((r) => r.situacao === "Ativo" && r.hidrometro && !["SEM-HD", "AGUARDANDO-INST"].includes(r.hidrometro))
+          : list;
         sel.innerHTML = "";
-        list.forEach((r) => {
+        if (!eligible.length && id === "leituraMatricula") {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "Nenhum imóvel ativo com hidrômetro instalado";
+          sel.appendChild(opt);
+        }
+        eligible.forEach((r) => {
           const opt = document.createElement("option");
           opt.value = r.matricula;
           opt.textContent = `${r.codigoImovel || ""} • ${r.matricula} - ${r.titular} (${r.categoria})`;
           sel.appendChild(opt);
         });
-        if (current && list.some((x) => x.matricula === current)) {
+        if (current && eligible.some((x) => x.matricula === current)) {
           sel.value = current;
         }
       });
@@ -5473,8 +5981,14 @@
       const mat = document.getElementById("leituraMatricula").value;
       const rec = loadRecords().find((r) => r.matricula === mat);
       if (!rec) return;
-      document.getElementById("leituraAnterior").value = 100;
-      document.getElementById("leituraAtual").value = 100 + (Number(rec.consumoM3) || 0);
+      if (rec.situacao !== "Ativo" || !rec.hidrometro || ["SEM-HD", "AGUARDANDO-INST"].includes(rec.hidrometro)) {
+        showModal("Ligação ainda não liberada", "A leitura e o faturamento ficam disponíveis somente após concluir a instalação do hidrômetro e ativar a ligação.");
+        return;
+      }
+      const lastReading = Math.max(0, Number(rec.leituraAtual ?? rec.leituraInicialHidrometro) || 0);
+      document.getElementById("leituraAnterior").value = lastReading;
+      document.getElementById("leituraAtual").value = lastReading + Math.max(0, Number(rec.consumoM3) || 0);
+      if (rec.dataUltimaLeitura) document.getElementById("dataLeituraAnterior").value = rec.dataUltimaLeitura;
       const editorSel = document.getElementById("tariffEditorCategoria");
       if (editorSel && TARIFF_BRACKETS[rec.categoria]) {
         editorSel.value = rec.categoria;
@@ -5500,6 +6014,31 @@
       renderTariffEditor();
       calculatePreview();
       setStatus("Parâmetros tarifários e faixas (m³ / R$) restaurados para o padrão.");
+    }
+
+    function renderRecentBills(matricula) {
+      const tbody = document.getElementById("fatHistoricoBody");
+      if (!tbody) return;
+      const competenceKey = (value) => {
+        const match = String(value || "").match(/^(\d{1,2})\/(\d{4})$/);
+        return match ? Number(match[2]) * 100 + Number(match[1]) : 0;
+      };
+      const bills = loadDebitos()
+        .filter((bill) => bill.matricula === matricula)
+        .slice()
+        .sort((a, b) => competenceKey(b.competencia) - competenceKey(a.competencia))
+        .slice(0, 6);
+      if (!bills.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#667b83;">Nenhuma conta anterior registrada para esta matrícula.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = bills.map((bill) => `
+        <tr>
+          <td>${escapeHtml(bill.competencia || "-")}</td>
+          <td>${escapeHtml(bill.vencimento || "-")}</td>
+          <td>${Number(bill.valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</td>
+          <td>${escapeHtml(bill.status || "Sem status")}</td>
+        </tr>`).join("");
     }
 
     function calculatePreview() {
@@ -5555,7 +6094,7 @@
         prevLimit = hasUpper ? Number(b.limit) : prevLimit;
       }
 
-      const valorEsgoto = valorAgua * (percEsgoto / 100);
+      const valorEsgoto = /somente água/i.test(rec.tipoAbastecimento || "") ? 0 : valorAgua * (percEsgoto / 100);
       if (valorEsgoto > 0) {
         rows.push({
           desc: "Coleta e Tratamento de Esgoto",
@@ -5590,18 +6129,31 @@
       document.getElementById("fatRegraResumo").textContent =
         `Faixas progressivas (${rec.categoria}) • Mínimo: ${minPorEcon} m³/econ • Esgoto: ${percEsgoto}%`;
       document.getElementById("fatRef").textContent = ref;
-      document.getElementById("fatVenc").textContent = vencRaw
-        ? vencRaw.split("-").reverse().join("/")
-        : "--/--/----";
+      const vencBr = vencRaw ? vencRaw.split("-").reverse().join("/") : "--/--/----";
+      document.getElementById("fatVenc").textContent = vencBr;
+      document.getElementById("fatVencResumo").textContent = vencBr;
+      const referenceDigits = String(ref).replace(/\D/g, "");
+      const matriculaDigits = String(rec.matricula || "").replace(/\D/g, "");
+      document.getElementById("fatContaNum").textContent = `SAN-${referenceDigits || "DEMO"}-${matriculaDigits || "000000"}`;
+      document.getElementById("fatLeituraAnterior").textContent = `${ant} m³`;
+      document.getElementById("fatLeituraAtual").textContent = `${atual} m³`;
+      const dataAnt = document.getElementById("dataLeituraAnterior")?.value || "";
+      const dataAtual = document.getElementById("dataLeituraAtual")?.value || "";
+      document.getElementById("fatDataLeituraAnterior").textContent = dataAnt ? dataAnt.split("-").reverse().join("/") : "Data não informada";
+      document.getElementById("fatDataLeituraAtual").textContent = dataAtual ? dataAtual.split("-").reverse().join("/") : "Data não informada";
+      document.getElementById("fatConsumoPeriodo").textContent = `${consumoMedido} m³`;
+      document.getElementById("fatVolumeFaturado").textContent = `${consumoFaturado} m³`;
       document.getElementById("fatMatricula").textContent = `${rec.codigoImovel || "-"} • ${rec.matricula}`;
       document.getElementById("fatTitular").textContent = rec.titular;
       document.getElementById("fatDoc").textContent = rec.documento;
+      const clienteFatura = findClientForProperty(rec);
+      const emailDestinatario = getInvoiceEmailForProperty(rec);
+      document.getElementById("fatEmailDest").textContent = emailDestinatario || "Não cadastrado";
+      document.getElementById("fatEmailNotif").textContent = clienteFatura?.receberNotificacoesEmail ? "Autorizado (envio não integrado)" : "Não autorizado";
       document.getElementById("fatCatEcon").textContent = `${rec.categoria} (${economias} econ.)`;
       document.getElementById("fatEndereco").textContent = rec.logradouro;
       document.getElementById("fatCidade").textContent = `${rec.bairro} - ${rec.municipio}`;
       document.getElementById("fatHidro").textContent = `${rec.hidrometro} • ${rec.tipoAbastecimento || "Água e Esgoto"}`;
-      document.getElementById("fatLeituras").textContent =
-        `${ant} / ${atual} m³ (Medido: ${consumoMedido} m³ | Faturado: ${consumoFaturado} m³)`;
 
       const tbody = document.getElementById("fatItensBody");
       tbody.innerHTML = rows
@@ -5616,52 +6168,106 @@
         )
         .join("");
 
-      document.getElementById("fatTotalGeral").textContent = total.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-      });
+      const currency = (value) => Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      document.getElementById("fatTotalGeral").textContent = currency(total);
+      document.getElementById("fatValorAgua").textContent = currency(valorAgua);
+      document.getElementById("fatValorEsgoto").textContent = currency(valorEsgoto);
+      document.getElementById("fatValorExtras").textContent = currency(servicosExtras);
+      document.getElementById("fatValorDesconto").textContent = `− ${currency(valorDesconto)}`;
+      renderRecentBills(mat);
 
-      const centavos = Math.round(total * 100)
-        .toString()
-        .padStart(11, "0");
-      const matDigits = rec.matricula.replace(/\D/g, "").padEnd(11, "0").slice(0, 11);
-      document.getElementById("fatLinhaDigitavel").textContent =
-        `LINHA DIGITÁVEL FICTÍCIA (NÃO PAGÁVEL): 82690000000-1 ${centavos}-4 ${matDigits}-8 20261200001-9`;
+      document.getElementById("fatLinhaDigitavel").textContent = "REPRESENTAÇÃO VISUAL — NÃO PROCESSÁVEL PARA PAGAMENTO";
     }
 
-    function copyLinhaDigitavel() {
-      const raw = document.getElementById("fatLinhaDigitavel").textContent.replace("LINHA DIGITÁVEL FICTÍCIA (NÃO PAGÁVEL):", "").trim();
-      const temp = document.createElement("textarea");
-      temp.value = raw;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand("copy");
-        setStatus("Linha digitável copiada para a área de transferência.");
-      } catch (e) {
-        setStatus("Não foi possível copiar automaticamente; selecione a linha digitável na fatura.");
-      }
-      document.body.removeChild(temp);
-    }
-
-    function applyReadingToRecord() {
-      const mat = document.getElementById("leituraMatricula").value;
-      const ant = parseInt(document.getElementById("leituraAnterior").value, 10) || 0;
-      const atual = parseInt(document.getElementById("leituraAtual").value, 10) || 0;
-      if (atual < ant) {
-        showModal("Leitura Inválida", "A leitura atual não pode ser menor que a leitura anterior.");
+    function prepareInvoiceEmail() {
+      const mat = document.getElementById("leituraMatricula")?.value || "";
+      const rec = loadRecords().find((r) => r.matricula === mat);
+      if (!rec) {
+        showModal("Matrícula não selecionada", "Selecione uma matrícula cadastrada e atualize a prévia antes de preparar a mensagem.");
         return;
       }
-      const consumo = atual - ant;
-      const list = loadRecords();
-      const idx = list.findIndex((r) => r.matricula === mat);
-      if (idx >= 0) {
-        list[idx].consumoM3 = consumo;
-        saveRecords(list);
-        renderTable();
-        setStatus(`Consumo de ${consumo} m³ atualizado na matrícula ${mat}.`);
-        showModal("Leitura Registrada", `Consumo de <strong>${consumo} m³</strong> gravado com sucesso na matrícula <strong>${escapeHtml(mat)}</strong>.`);
+      const client = findClientForProperty(rec);
+      const recipient = getInvoiceEmailForProperty(rec);
+      if (client?.faturaDigital === "Não") {
+        showModal("Fatura digital desativada", "O cadastro deste cliente está configurado para não receber fatura digital.");
+        return;
       }
+      if (!isValidEmailAddress(recipient)) {
+        showModal("E-mail de fatura ausente", "Cadastre um endereço válido em E-mail para Fatura Digital ou E-mail Principal no cadastro do cliente vinculado.");
+        return;
+      }
+      const subject = `Conta SANESP demonstrativa — ${rec.matricula} — ${document.getElementById("fatRef")?.textContent || ""}`;
+      const body = [
+        `Olá ${rec.titular || "cliente"},`,
+        "",
+        "Segue o resumo da conta demonstrativa SANESP:",
+        `Matrícula: ${rec.matricula}`,
+        `Referência: ${document.getElementById("fatRef")?.textContent || "-"}`,
+        `Vencimento informado: ${document.getElementById("fatVenc")?.textContent || "-"}`,
+        `Total demonstrativo: ${document.getElementById("fatTotalGeral")?.textContent || "-"}`,
+        "",
+        "Observação: este sistema local não envia e-mails nem anexa documentos automaticamente. Revise esta mensagem e anexe/imprima a conta, se necessário, antes de enviar.",
+        "Código de barras, Pix e processamento de pagamento não estão integrados."
+      ].join("\n");
+      const mailRecipient = encodeURIComponent(recipient).replace(/%40/gi, "@");
+      const href = `mailto:${mailRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const link = document.createElement("a");
+      link.href = href;
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setStatus(`Rascunho de e-mail preparado para ${recipient}; o envio depende do usuário e do aplicativo de e-mail.`);
+    }
+
+    function readingPayload(mat) {
+      const antRaw=document.getElementById("leituraAnterior").value, atualRaw=document.getElementById("leituraAtual").value;
+      const ant=Number(antRaw), atual=Number(atualRaw), situacao=document.getElementById("situacaoLeitura")?.value||"Leitura real", obs=document.getElementById("observacaoLeitura")?.value?.trim()||"";
+      const rec = loadRecords().find((r) => r.matricula === mat);
+      if (!rec || rec.situacao !== "Ativo" || !rec.hidrometro || ["SEM-HD", "AGUARDANDO-INST"].includes(rec.hidrometro)) return {error:"A leitura e o faturamento só podem ser registrados após a instalação do hidrômetro e a ativação da ligação."};
+      if (!antRaw.trim() || !atualRaw.trim() || !Number.isInteger(ant) || !Number.isInteger(atual) || ant<0 || atual<0 || atual<ant) return {error:"Leituras devem ser inteiras, não negativas, preenchidas e a leitura atual não pode ser menor que a anterior."};
+      if (!document.getElementById("dataLeituraAtual")?.value) return {error:"Informe a data da leitura atual."};
+      if (!document.getElementById("leiturista")?.value?.trim()) return {error:"Informe o leiturista/agente responsável."};
+      if (situacao!=="Leitura real" && !obs) return {error:"Registre a justificativa da estimativa ou a ocorrência observada no imóvel."};
+      return {ant,atual,consumo:atual-ant,situacao,obs,matricula:mat,leiturista:document.getElementById("leiturista").value.trim(),data:document.getElementById("dataLeituraAtual").value};
+    }
+    function readingOutlier(rec,payload) { return payload.situacao==="Leitura real" && payload.consumo > Math.max(30, (Number(rec.consumoM3)||0)*3); }
+    function writeReadingToRecord(record,payload) {
+      const item={...payload,referencia:document.getElementById("referenciaMes").value.trim(),registradaEm:new Date().toISOString()};
+      record.historicoLeituras=Array.isArray(record.historicoLeituras)?record.historicoLeituras:[];
+      record.historicoLeituras.unshift(item);
+      if (payload.situacao==="Leitura real" || payload.situacao==="Leitura estimada") { record.consumoM3=payload.consumo; record.leituraAtual=payload.atual; record.dataUltimaLeitura=payload.data; }
+    }
+    function applyReadingToRecord(approvedOutlier=false) {
+      const mat=document.getElementById("leituraMatricula").value, payload=readingPayload(mat);
+      if (payload.error) { showModal("Leitura incompleta",escapeHtml(payload.error)); return; }
+      const records=loadRecords(), idx=records.findIndex(r=>r.matricula===mat); if(idx<0) return;
+      const wasOutlier = readingOutlier(records[idx],payload);
+      if (wasOutlier && !approvedOutlier) {
+        showModalWithActions("Consumo atípico — confirmar registro",`<p>O consumo de <strong>${payload.consumo} m³</strong> está muito acima do último consumo cadastrado (${Number(records[idx].consumoM3)||0} m³). Verifique possível vazamento, erro de leitura ou troca de hidrômetro.</p><p>Registrar leitura assim mesmo?</p>`,[{label:"Confirmar leitura atípica",className:"btn btn-danger",onClick:()=>{closeModal();applyReadingToRecord(true)}},{label:"Revisar leitura",className:"btn",onClick:closeModal}]); return;
+      }
+      writeReadingToRecord(records[idx],payload); saveRecords(records); renderTable(); calculatePreview();
+      setStatus(`Leitura ${payload.situacao.toLowerCase()} registrada para ${mat} (${payload.consumo} m³).`);
+      showModal("Leitura registrada",`<p>${escapeHtml(payload.situacao)}: <strong>${payload.consumo} m³</strong> para matrícula <strong>${escapeHtml(mat)}</strong>.</p>${wasOutlier?"<p>Consumo elevado: recomenda-se verificar vazamento/medidor antes do faturamento.</p>":""}`);
+    }
+    function approveCurrentBill() {
+      const mat=document.getElementById("leituraMatricula").value,payload=readingPayload(mat);
+      if(payload.error){showModal("Conta não liberada",escapeHtml(payload.error));return;}
+      if(!["Leitura real","Leitura estimada"].includes(payload.situacao)){showModal("Conta não liberada",`A ocorrência “${escapeHtml(payload.situacao)}” precisa ser resolvida ou receber leitura estimada antes de faturar.`);return;}
+      const records=loadRecords(),idx=records.findIndex(r=>r.matricula===mat);if(idx<0)return;
+      calculatePreview(); const totalText=document.getElementById("fatTotalGeral").textContent||"R$ 0,00";
+      const valor=Number(totalText.replace(/[^0-9,]/g,"").replace(/\./g,"").replace(",","."));
+      const ref=document.getElementById("referenciaMes").value.trim(), venc=document.getElementById("dataVencimento").value;
+      if(!ref||!venc){showModal("Conta incompleta","Informe competência e vencimento válidos antes de aprovar o lançamento.");return;}
+      const high=readingOutlier(records[idx],payload), est=payload.situacao==="Leitura estimada";
+      const warning=high?"<p style='color:#8b2525'><strong>Alerta:</strong> consumo acima do padrão cadastrado. A aprovação confirma que a conferência foi realizada.</p>":"";
+      const estimated=est?"<p style='color:#805a00'><strong>Conta por estimativa:</strong> o motivo será registrado no histórico.</p>":"";
+      showModalWithActions("Revisar e aprovar conta",`${warning}${estimated}<p>Matrícula ${escapeHtml(mat)} • referência ${escapeHtml(ref)} • consumo ${payload.consumo} m³ • total <strong>${escapeHtml(totalText)}</strong> • vencimento ${escapeHtml(venc.split("-").reverse().join("/"))}.</p><p>Ao confirmar, a leitura será registrada e o lançamento entrará em débitos locais como “Em Aberto”.</p>`,[{label:"Aprovar e lançar débito",className:"btn btn-primary",onClick:()=>{
+        const fresh=loadRecords(),ri=fresh.findIndex(r=>r.matricula===mat); if(ri<0){closeModal();return;} writeReadingToRecord(fresh[ri],payload);
+        const bills=loadDebitos(); if(bills.some(b=>b.matricula===mat&&b.competencia===ref)){showModal("Referência já lançada","Já existe um débito dessa matrícula para esta competência.");return;}
+        bills.unshift({idFatura:`FAT-${Date.now()}`,matricula:mat,codigoImovel:fresh[ri].codigoImovel||"",clienteId:fresh[ri].clienteId||null,titular:fresh[ri].titular,competencia:ref,vencimento:venc.split("-").reverse().join("/"),valor,status:"Em Aberto",tipoLeitura:payload.situacao,leiturista:payload.leiturista,observacaoLeitura:payload.obs});
+        saveLocalTransaction([[STORAGE_KEY,fresh],[DEBITOS_STORAGE_KEY,bills]]); updateSidebarAndKPIs(fresh,loadOsRecords(),loadSolicitacoes(),loadClientes(),bills); closeModal();renderRecentBills(mat);renderTable();setStatus(`Conta ${ref} aprovada e lançada para a matrícula ${mat}.`);showModal("Conta aprovada",`Leitura registrada e débito local de <strong>${escapeHtml(totalText)}</strong> criado. Nenhum pagamento foi processado.`);
+      }},{label:"Voltar à prévia",className:"btn",onClick:closeModal}]);
     }
 
     function syncOsAddressFromMatricula() {
@@ -5676,6 +6282,78 @@
       }
     }
 
+    const OS_STAGES = ["Aguardando análise", "Aguardando vistoria", "Aguardando agendamento", "Aguardando execução", "Em execução", "Aguardando confirmação", "Bloqueada por pendência", "Concluída", "Cancelada"];
+    function normalizeOsStage(os) {
+      if (OS_STAGES.includes(os?.etapa)) return os.etapa;
+      if (os?.status === "Concluída") return "Concluída";
+      if (os?.status === "Cancelada") return "Cancelada";
+      if (os?.dataAgendamento) return "Aguardando execução";
+      return "Aguardando análise";
+    }
+    function isOsOverdue(os) {
+      return Boolean(os?.prazoAtendimento && os.prazoAtendimento < todayIsoLocal() && !["Concluída", "Cancelada"].includes(os.status));
+    }
+    function slaDueDate(priority="Normal") {
+      const days = priority === "Emergencial" ? 1 : priority === "Urgente" ? 3 : 10;
+      const d = new Date(); d.setDate(d.getDate() + days);
+      const local = new Date(d.getTime() - d.getTimezoneOffset()*60000);
+      return local.toISOString().slice(0,10);
+    }
+    function syncOsRoutingFromType(forceTeam = false) {
+      const tipo = document.getElementById("osTipo")?.value || "";
+      const route = resolveOsRouting(tipo);
+      const area = document.getElementById("osAreaResponsavel");
+      const team = document.getElementById("osEquipe");
+      if (area) area.value = route.area;
+      if (team) {
+        const current = team.value.trim();
+        const compatible = route.prefixes.some((prefix) => current.toUpperCase().startsWith(prefix));
+        if (forceTeam || !compatible) team.value = route.equipe;
+      }
+      return route;
+    }
+    function syncOsStatusFromEtapa() {
+      const stage = document.getElementById("osEtapa")?.value;
+      const status = document.getElementById("osStatus"); if (!status) return;
+      status.value = stage === "Concluída" ? "Concluída" : stage === "Cancelada" ? "Cancelada" : ["Aguardando execução", "Em execução", "Aguardando confirmação"].includes(stage) ? "Agendada" : "Aberta";
+      if (status.value === "Concluída") document.getElementById("osDataExecucao").value ||= todayIsoLocal();
+    }
+    function syncOsStageFromStatus() {
+      const status = document.getElementById("osStatus")?.value;
+      const stage = document.getElementById("osEtapa"); if (!stage) return;
+      stage.value = status === "Concluída" ? "Concluída" : status === "Cancelada" ? "Cancelada" : status === "Agendada" ? "Aguardando execução" : "Aguardando análise";
+    }
+    function renderOsWorkflowDashboard() {
+      const box = document.getElementById("osWorkflowSummary"); if (!box) return;
+      const list = loadOsRecords();
+      const stages = ["Aguardando análise", "Aguardando vistoria", "Aguardando agendamento", "Aguardando execução", "Em execução", "Aguardando confirmação", "Bloqueada por pendência", "Em atraso", "Concluída"];
+      box.innerHTML = stages.map(stage => {
+        const n = list.filter(o => stage === "Em atraso" ? isOsOverdue(o) : normalizeOsStage(o) === stage).length;
+        const color = stage === "Concluída" ? "#ddf3df" : ["Bloqueada por pendência", "Em atraso"].includes(stage) ? "#ffe1e1" : "#fff";
+        return `<button type="button" class="btn" style="background:${color}!important;min-width:130px;text-align:left" onclick="showOsStageDetails('${escapeHtml(stage)}')" aria-label="Ver ${n} ordens na etapa ${escapeHtml(stage)}"><strong>${n}</strong> ${escapeHtml(stage)}</button>`;
+      }).join("");
+    }
+    function loadSelectedOsToForm(completing=false) {
+      if (!selectedOsNumero) { showModal("Selecione uma OS", "Escolha uma OS na lista antes de editar ou registrar a execução."); return; }
+      const os = loadOsRecords().find(o => o.numero === selectedOsNumero); if (!os) return;
+      activateTab("os");
+      document.getElementById("osNumero").value=os.numero; document.getElementById("osProtocolo").value=os.protocolo||"";
+      document.getElementById("osMatricula").value=os.matricula; document.getElementById("osTipo").value=os.tipo;
+      const routing = normalizeOsRouting(os);
+      document.getElementById("osAreaResponsavel").value=routing.areaResponsavel; document.getElementById("osEquipe").value=routing.equipe;
+      document.getElementById("osPrioridade").value=os.prioridade||"Normal";
+      document.getElementById("osStatus").value=os.status||"Aberta"; document.getElementById("osEtapa").value=normalizeOsStage(os);
+      document.getElementById("osLocal").value=os.local||""; document.getElementById("osDataAbertura").value=os.dataAbertura||"";
+      document.getElementById("osDataAgendamento").value=os.dataAgendamento||""; document.getElementById("osHorarioAgendamento").value=os.horarioAgendamento||"";
+      document.getElementById("osDataExecucao").value=os.dataExecucao||""; document.getElementById("osContatoLocal").value=os.contatoLocal||"";
+      document.getElementById("osMateriais").value=os.materiais||""; document.getElementById("osDescricao").value=os.descricao||"";
+      document.getElementById("osResultadoExecucao").value=os.resultadoExecucao||""; document.getElementById("osComprovante").value=os.comprovante||"";
+      document.getElementById("osHidrometroInstalado").value=os.numeroHidrometroInstalado||os.numeroHidrometroProgramado||""; document.getElementById("osLeituraInicial").value=os.leituraInicial ?? "";
+      if (completing) { document.getElementById("osEtapa").value="Aguardando confirmação"; document.getElementById("osStatus").value="Agendada"; document.getElementById("osResultadoExecucao").focus(); }
+      syncOsAddressFromMatricula();
+      setStatus(`OS ${os.numero} carregada no formulário. Revise os dados ou registre a execução antes de salvar.`);
+    }
+
     function handleOsStatusChange() {
       const st = document.getElementById("osStatus").value;
       const execEl = document.getElementById("osDataExecucao");
@@ -5688,9 +6366,14 @@
       document.getElementById("osForm").reset();
       generateOsNumber();
       generateProtocolo();
-      document.getElementById("osEquipe").value = "EQUIPE-CAMPO-01";
+      syncOsRoutingFromType(true);
       document.getElementById("osDataAbertura").value = todayIsoLocal();
       document.getElementById("osDataExecucao").value = "";
+      document.getElementById("osEtapa").value = "Aguardando análise";
+      document.getElementById("osResultadoExecucao").value = "";
+      document.getElementById("osComprovante").value = "";
+      document.getElementById("osHidrometroInstalado").value = "";
+      document.getElementById("osLeituraInicial").value = "";
       syncOsAddressFromMatricula();
       setStatus("Formulário de Ordem de Serviço limpo.");
     }
@@ -5707,7 +6390,10 @@
         numero: document.getElementById("osNumero").value.trim(),
         protocolo: document.getElementById("osProtocolo").value.trim() || `PROT-${Date.now()}`,
         matricula: document.getElementById("osMatricula").value,
+        codigoImovel: loadRecords().find((r) => r.matricula === document.getElementById("osMatricula").value)?.codigoImovel || "",
+        clienteId: loadRecords().find((r) => r.matricula === document.getElementById("osMatricula").value)?.clienteId || null,
         tipo: document.getElementById("osTipo").value,
+        areaResponsavel: resolveOsRouting(document.getElementById("osTipo").value).area,
         prioridade: document.getElementById("osPrioridade").value,
         equipe: document.getElementById("osEquipe").value.trim() || "EQUIPE-CAMPO-01",
         status: statusVal,
@@ -5718,46 +6404,134 @@
         contatoLocal: document.getElementById("osContatoLocal")?.value?.trim() || "",
         dataExecucao: dataExecVal || "",
         materiais: document.getElementById("osMateriais").value.trim() || "Nenhum material registrado",
-        descricao: document.getElementById("osDescricao").value.trim()
+        descricao: document.getElementById("osDescricao").value.trim(),
+        etapa: document.getElementById("osEtapa")?.value || "Aguardando análise",
+        prazoAtendimento: slaDueDate(document.getElementById("osPrioridade").value),
+        resultadoExecucao: document.getElementById("osResultadoExecucao")?.value?.trim() || "",
+        comprovante: document.getElementById("osComprovante")?.value?.trim() || "",
+        numeroHidrometroInstalado: document.getElementById("osHidrometroInstalado")?.value?.trim() || "",
+        numeroHidrometroProgramado: "",
+        leituraInicial: document.getElementById("osLeituraInicial")?.value === "" ? null : Number(document.getElementById("osLeituraInicial").value)
       };
 
       const osList = loadOsRecords();
       const existingIdx = osList.findIndex((x) => x.numero === osItem.numero);
+      if (existingIdx >= 0 && osList[existingIdx].dadosTitularidade) osItem.dadosTitularidade = osList[existingIdx].dadosTitularidade;
+      if (existingIdx >= 0 && osList[existingIdx].prazoAtendimento) osItem.prazoAtendimento = osList[existingIdx].prazoAtendimento;
+      if (existingIdx >= 0) {
+        osItem.clienteId ||= osList[existingIdx].clienteId || null;
+        osItem.numeroHidrometroProgramado = osList[existingIdx].numeroHidrometroProgramado || "";
+      }
+      if (osItem.status === "Concluída") {
+        if (!osItem.resultadoExecucao) { showModal("Resultado de campo obrigatório", "Registre o resultado/laudo da execução antes de concluir a OS."); return; }
+        if (/instalação de hidrômetro/i.test(osItem.tipo) && (!osItem.numeroHidrometroInstalado || !Number.isInteger(osItem.leituraInicial) || osItem.leituraInicial < 0)) { showModal("Dados de instalação obrigatórios", "Informe número do hidrômetro instalado e leitura inicial válida para concluir a instalação."); return; }
+        if (osItem.dadosTitularidade && !osItem.comprovante) { showModal("Comprovante documental obrigatório", "Informe a conferência documental ou protocolo de validação antes de concluir a alteração de titularidade."); return; }
+        if (/religação/i.test(osItem.tipo) && loadDebitos().some(d => d.matricula === osItem.matricula && d.status !== "Pago") && !osItem.comprovante) { showModal("Liberação pendente", "Há débito em aberto associado. Registre autorização ou comprovante de regularização antes de confirmar a religação."); return; }
+      }
+      const previousOs = existingIdx >= 0 ? osList[existingIdx] : null;
+      const duplicateProtocol = osList.find((x) => x.protocolo === osItem.protocolo && x.numero !== osItem.numero);
+      if (duplicateProtocol) {
+        showModal("Protocolo duplicado", "Já existe outra OS com este protocolo. Informe um protocolo exclusivo.");
+        return;
+      }
+      const routed = normalizeOsRouting(osItem);
+      osItem.areaResponsavel = routed.areaResponsavel;
+      osItem.equipe = routed.equipe;
       if (existingIdx >= 0) {
         osList[existingIdx] = osItem;
-        setStatus(`Ordem de Serviço ${osItem.numero} (Protocolo ${osItem.protocolo}) atualizada.`);
+        setStatus(`OS ${osItem.numero} atualizada e encaminhada para ${osItem.areaResponsavel} / ${osItem.equipe}.`);
       } else {
         osList.unshift(osItem);
-        setStatus(`Ordem de Serviço ${osItem.numero} (Protocolo ${osItem.protocolo}) aberta para matrícula ${osItem.matricula}.`);
+        setStatus(`OS ${osItem.numero} encaminhada para ${osItem.areaResponsavel} / ${osItem.equipe} (matrícula ${osItem.matricula}).`);
       }
 
       selectedOsNumero = osItem.numero;
-      saveOsRecords(osList);
+      let completionRecords = null;
+      let completionAudit = null;
+      if (osItem.status === "Concluída" && previousOs?.status !== "Concluída") {
+        const records = loadRecords();
+        const recIdx = records.findIndex((r) => r.matricula === osItem.matricula);
+        if (recIdx >= 0) {
+          const oldSituation = records[recIdx].situacao;
+          let newSituation = null;
+          if (/corte e suspensão/i.test(osItem.tipo)) newSituation = /suspens/i.test(osItem.descricao || "") ? "Suspenso" : "Cortado";
+          else if (/religação/i.test(osItem.tipo)) newSituation = "Ativo";
+          else if (/solicitação de ligação de água/i.test(osItem.tipo)) newSituation = "Em Implantação";
+          if (newSituation) records[recIdx].situacao = newSituation;
+          if (/instalação de hidrômetro/i.test(osItem.tipo)) {
+            records[recIdx].hidrometro = osItem.numeroHidrometroInstalado || records[recIdx].hidrometro || "INSTALADO";
+            records[recIdx].leituraInicialHidrometro = Number(osItem.leituraInicial);
+            records[recIdx].leituraAtual = Number(osItem.leituraInicial);
+            records[recIdx].consumoM3 = 0;
+            records[recIdx].dataInstalacaoHidrometro = osItem.dataExecucao || todayIsoLocal();
+            records[recIdx].dataUltimaLeitura = records[recIdx].dataInstalacaoHidrometro;
+            records[recIdx].historicoLeituras = Array.isArray(records[recIdx].historicoLeituras) ? records[recIdx].historicoLeituras : [];
+            records[recIdx].historicoLeituras.unshift({ matricula: osItem.matricula, ant: null, atual: Number(osItem.leituraInicial), consumo: 0, situacao: "Leitura inicial de instalação", leiturista: osItem.equipe || "Equipe de instalação", data: records[recIdx].dataInstalacaoHidrometro, obs: osItem.resultadoExecucao || "Leitura inicial registrada no encerramento da OS.", referencia: "Instalação", registradaEm: new Date().toISOString() });
+            if (!newSituation && records[recIdx].situacao === "Em Implantação") newSituation = "Ativo";
+          }
+          if (newSituation) records[recIdx].situacao = newSituation;
+          if (osItem.dadosTitularidade) {
+            records[recIdx].titular = osItem.dadosTitularidade.nome;
+            records[recIdx].documento = osItem.dadosTitularidade.documento;
+            const client = ensureClienteExists(osItem.dadosTitularidade.nome, osItem.dadosTitularidade.documento, "Titular");
+            records[recIdx].clienteId = client?.idCliente || records[recIdx].clienteId;
+          }
+          if (/vistoria cadastral \/ cavalete/i.test(osItem.tipo) && osItem.status === "Concluída") {
+            const nextNumber = `OS-${todayIsoLocal().slice(0,4)}-${Math.floor(1000+Math.random()*8999)}`;
+            osList.unshift({ numero: nextNumber, protocolo: `PROT-${todayIsoLocal().replace(/-/g,"")}-${Math.floor(1000+Math.random()*8999)}`, matricula: osItem.matricula, codigoImovel: records[recIdx].codigoImovel, clienteId: records[recIdx].clienteId, tipo: "Instalação de Hidrômetro", prioridade: osItem.prioridade || "Normal", equipe: "EQUIPE-HIDRO-01", status: "Aberta", etapa: "Aguardando agendamento", prazoAtendimento: slaDueDate(osItem.prioridade), local: osItem.local, dataAbertura: todayIsoLocal(), dataAgendamento: "", horarioAgendamento: "", contatoLocal: osItem.contatoLocal, dataExecucao: "", materiais: "Hidrômetro pendente de instalação", numeroHidrometroProgramado: "", descricao: `OS subsequente à vistoria ${osItem.numero}.` });
+          }
+          if (newSituation || /instalação de hidrômetro/i.test(osItem.tipo) || /solicitação de ligação de esgoto/i.test(osItem.tipo) || /alteração de titularidade/i.test(osItem.tipo)) {
+            if (/solicitação de ligação de esgoto/i.test(osItem.tipo)) records[recIdx].tipoAbastecimento = "Água e Esgoto";
+            if (/instalação de hidrômetro/i.test(osItem.tipo)) records[recIdx].situacao = "Ativo";
+            if (osItem.dadosTitularidade) { records[recIdx].titular=osItem.dadosTitularidade.nome; records[recIdx].documento=osItem.dadosTitularidade.documento; }
+            completionRecords = records;
+            completionAudit = { codigoImovel: records[recIdx].codigoImovel, matricula: osItem.matricula, campo: "Execução de Ordem de Serviço", valorAnterior: oldSituation, valorNovo: `${records[recIdx].situacao} — OS ${osItem.numero} concluída` };
+            if (/solicitação de ligação de água/i.test(osItem.tipo)) {
+              const nextNumber=`OS-${todayIsoLocal().slice(0,4)}-${Math.floor(1000+Math.random()*8999)}`;
+              osList.unshift({numero:nextNumber,protocolo:`PROT-${todayIsoLocal().replace(/-/g,"")}-${Math.floor(1000+Math.random()*8999)}`,matricula:osItem.matricula,codigoImovel:records[recIdx].codigoImovel,clienteId:records[recIdx].clienteId,tipo:"Vistoria Cadastral / Cavalete",prioridade:osItem.prioridade||"Normal",equipe:"EQUIPE-HIDRO-02",status:"Aberta",etapa:"Aguardando agendamento",prazoAtendimento:slaDueDate(osItem.prioridade),local:osItem.local,dataAbertura:todayIsoLocal(),dataAgendamento:"",horarioAgendamento:"",contatoLocal:osItem.contatoLocal,dataExecucao:"",materiais:"Inspecionar ramal, cavalete e ponto de medição",descricao:`Vistoria gerada após análise da ligação ${osItem.numero}.`});
+            }
+          }
+        }
+      }
+      const transaction = [[OS_STORAGE_KEY, osList]];
+      if (completionRecords) transaction.push([STORAGE_KEY, completionRecords]);
+      saveLocalTransaction(transaction);
+      if (completionAudit) addAlteracao(completionAudit);
+      updateSidebarAndKPIs(completionRecords || loadRecords(), osList, loadSolicitacoes(), loadClientes(), loadDebitos());
+      populateMatriculaSelects(completionRecords || loadRecords());
+      renderOsTable();
       resetOsForm();
+      if (completionRecords && /instalação de hidrômetro/i.test(osItem.tipo)) {
+        const leituraSelect = document.getElementById("leituraMatricula");
+        if (leituraSelect && [...leituraSelect.options].some((option) => option.value === osItem.matricula)) {
+          leituraSelect.value = osItem.matricula;
+          loadMatriculaForReading();
+        }
+      }
     }
 
     function clearOsFilters() {
       document.getElementById("osSearchInput").value = "";
       document.getElementById("osFilterStatus").value = "";
+      document.getElementById("osFilterEtapa").value = "";
+      document.getElementById("osFilterArea").value = "";
       renderOsTable();
       setStatus("Filtros de Ordens de Serviço limpos.");
     }
 
     function renderOsTable() {
-      const q = (document.getElementById("osSearchInput")?.value || "").toLowerCase().trim();
+      renderOsWorkflowDashboard();
+      const q = document.getElementById("osSearchInput")?.value || "";
       const st = document.getElementById("osFilterStatus")?.value || "";
+      const etapa = document.getElementById("osFilterEtapa")?.value || "";
+      const area = document.getElementById("osFilterArea")?.value || "";
       const list = loadOsRecords()
         .filter((o) => {
-          const matchText =
-            !q ||
-            o.numero.toLowerCase().includes(q) ||
-            (o.protocolo || "").toLowerCase().includes(q) ||
-            o.matricula.toLowerCase().includes(q) ||
-            o.tipo.toLowerCase().includes(q) ||
-            (o.materiais || "").toLowerCase().includes(q) ||
-            (o.equipe || "").toLowerCase().includes(q);
+          const matchText = searchMatches(q, [o.numero, o.protocolo, o.matricula, o.codigoImovel, o.clienteId, o.tipo, o.areaResponsavel, o.local, o.descricao, o.materiais, o.equipe]);
           const matchSt = !st || o.status === st;
-          return matchText && matchSt;
+          const matchEtapa = !etapa || (etapa === "Em atraso" ? isOsOverdue(o) : normalizeOsStage(o) === etapa);
+          const matchArea = !area || o.areaResponsavel === area;
+          return matchText && matchSt && matchEtapa && matchArea;
         })
         .sort((a, b) => {
           const col = osSort.column;
@@ -5772,7 +6546,7 @@
       tbody.innerHTML = "";
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:12px; color:#555;">Nenhuma Ordem de Serviço encontrada.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:12px; color:#555;">Nenhuma Ordem de Serviço encontrada.</td></tr>`;
         return;
       }
 
@@ -5782,7 +6556,12 @@
         tr.onclick = () => {
           selectedOsNumero = o.numero;
           document.getElementById("statusSelection").textContent = `OS Selecionada: ${o.numero} (${o.protocolo || "-"}) — ${o.tipo} [${o.status}]`;
-          renderOsTable();
+          tbody.querySelectorAll("tr").forEach((row) => row.classList.remove("selected"));
+          tr.classList.add("selected");
+        };
+        tr.ondblclick = () => {
+          selectedOsNumero = o.numero;
+          loadSelectedOsToForm();
         };
 
         const stClass =
@@ -5803,10 +6582,11 @@
           <td>${escapeHtml(o.protocolo || "-")}</td>
           <td>${escapeHtml(o.matricula)}</td>
           <td>${escapeHtml(o.tipo)}</td>
+          <td><strong>${escapeHtml(o.areaResponsavel || resolveOsRouting(o.tipo).area)}</strong><small style="display:block">${escapeHtml(o.equipe || "Equipe a definir")}</small></td>
           <td>${agendamentoCol}</td>
           <td>${escapeHtml(o.materiais || "-")}</td>
-          <td>${escapeHtml(o.dataAbertura)}</td>
-          <td><span class="${stClass}">${escapeHtml(o.status)}</span></td>
+          <td>${escapeHtml(o.prazoAtendimento ? formatDateBr(o.prazoAtendimento) : o.dataAbertura)}</td>
+          <td><span class="${stClass}">${escapeHtml(normalizeOsStage(o))}</span><small style="display:block">${escapeHtml(o.status)}</small></td>
         `;
         tbody.appendChild(tr);
       });
@@ -5830,7 +6610,11 @@
         <p><strong>Tipo de Serviço:</strong> ${escapeHtml(o.tipo)} (${escapeHtml(o.prioridade)})</p>
         <p><strong>Agendamento (Dia/Hora):</strong> <strong>${escapeHtml(agendamentoInfo)}</strong></p>
         <p><strong>Contato no Local:</strong> ${escapeHtml(o.contatoLocal || "-")}</p>
-        <p><strong>Equipe / Status:</strong> ${escapeHtml(o.equipe || "-")} • ${escapeHtml(o.status)}</p>
+        <p><strong>Área responsável:</strong> ${escapeHtml(o.areaResponsavel || resolveOsRouting(o.tipo).area)}</p>
+        <p><strong>Equipe despachada / Etapa:</strong> ${escapeHtml(o.equipe || "-")} • ${escapeHtml(normalizeOsStage(o))} (${escapeHtml(o.status)})</p>
+        <p><strong>Prazo de atendimento:</strong> ${escapeHtml(o.prazoAtendimento ? formatDateBr(o.prazoAtendimento) : "Não calculado")}</p>
+        <p><strong>Resultado / Laudo:</strong> ${escapeHtml(o.resultadoExecucao || "Pendente")}</p>
+        <p><strong>Comprovante:</strong> ${escapeHtml(o.comprovante || "Não informado")}</p>
         <p><strong>Abertura:</strong> ${escapeHtml(o.dataAbertura)} • <strong>Execução:</strong> ${escapeHtml(o.dataExecucao || "Pendente")}</p>
         <p><strong>Local de Execução:</strong> ${escapeHtml(o.local)}</p>
         <p><strong>Materiais / Hidrômetro:</strong> ${escapeHtml(o.materiais || "Nenhum material registrado")}</p>
@@ -5839,7 +6623,44 @@
       );
     }
 
+    function showOsStageDetails(stage) {
+      const list = loadOsRecords()
+        .filter((os) => stage === "Em atraso" ? isOsOverdue(os) : normalizeOsStage(os) === stage)
+        .sort((a, b) => String(a.dataAgendamento || a.prazoAtendimento || a.dataAbertura || "").localeCompare(String(b.dataAgendamento || b.prazoAtendimento || b.dataAbertura || "")));
+      const filter = document.getElementById("osFilterEtapa");
+      if (filter && [...filter.options].some((option) => option.value === stage || option.textContent === stage)) {
+        filter.value = stage;
+        renderOsTable();
+      }
+      if (!list.length) {
+        showModal(stage, `<p>Não há ordens de serviço nesta etapa no momento.</p><p>A lista da tabela também foi filtrada por essa etapa.</p>`);
+        return;
+      }
+      const cards = list.map((os) => {
+        const when = os.dataAgendamento ? `${formatDateBr(os.dataAgendamento)}${os.horarioAgendamento ? ` às ${escapeHtml(os.horarioAgendamento)}` : ""}` : "Sem agendamento";
+        return `<article style="border:1px solid #cbd5df;border-radius:6px;padding:10px;margin:8px 0;background:#fff;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap"><strong>${escapeHtml(os.numero)} · ${escapeHtml(os.tipo || "Serviço")}</strong><span>${escapeHtml(os.status || "Aberta")}</span></div>
+          <div style="margin-top:5px">Protocolo: ${escapeHtml(os.protocolo || "-")} · Matrícula: ${escapeHtml(os.matricula || "-")}</div>
+          <div>Área responsável: <strong>${escapeHtml(os.areaResponsavel || resolveOsRouting(os.tipo).area)}</strong> · Equipe: ${escapeHtml(os.equipe || "Não definida")}</div>
+          <div>Local: ${escapeHtml(os.local || "Não informado")}</div>
+          <div style="margin-top:5px;color:#445">${escapeHtml(os.descricao || os.resultadoExecucao || "Sem observações registradas.")}</div>
+          <button type="button" class="btn btn-primary" style="margin-top:8px" data-os-number="${escapeHtml(os.numero)}" onclick="openOsStageRecordFromButton(this)">Ver ficha completa</button>
+        </article>`;
+      }).join("");
+      showModal(`Etapa: ${stage} (${list.length})`, `<div style="max-height:60vh;overflow:auto;padding-right:4px">${cards}</div><p style="font-size:12px;color:#555">A tabela de Ordens de Serviço foi filtrada para esta etapa. Use “Ver ficha completa” para abrir os dados de uma OS.</p>`);
+    }
+
+    function openOsStageRecordFromButton(button) {
+      const numero = button?.dataset?.osNumber;
+      if (!numero) return;
+      selectedOsNumero = numero;
+      renderOsTable();
+      closeModal();
+      showSelectedOsDetails();
+    }
+
     function toggleSelectedOsStatus(newStatus) {
+      if (newStatus === "Concluída") { loadSelectedOsToForm(true); return; }
       if (!selectedOsNumero) {
         showModal("Aviso", "Selecione uma Ordem de Serviço na tabela antes de alterar o status.");
         return;
@@ -5889,7 +6710,7 @@
 
       showModal(
         "Tabela de Faixas Tarifárias Ativas (m³ e R$/m³)",
-        `<p>Valores atualmente configurados no SISA v4.7 • Edição Local para o cálculo da prévia de fatura:</p>${catSections}`
+        `<p>Valores atualmente configurados no SISA v5.7 • Edição Local para o cálculo da prévia de fatura:</p>${catSections}`
       );
     }
 
@@ -5907,7 +6728,7 @@
       const totalDeb = debList.filter((d) => d.status !== "Pago").reduce((a, b) => a + (Number(b.valor) || 0), 0);
 
       showModal(
-        "Resumo Operacional da Base Local (SISA v4.7 • Edição Local)",
+        "Resumo Operacional da Base Local (SISA v5.7 • Edição Local)",
         `
         <p><strong>Clientes Cadastrados:</strong> ${cliList.length}</p>
         <p><strong>Imóveis / Unidades Consumidoras:</strong> ${ligacoes.length} (${totalEcon} economias totais)</p>
@@ -5924,11 +6745,12 @@
       showModal(
         "Manual Rápido — SANESP - SISA v4.3",
         `
-        <p><strong>1. Cadastro de Clientes (👤 Clientes):</strong> Cadastre pessoas físicas e jurídicas com documentação, múltiplos contatos, WhatsApp, endereço via ViaCEP, tarifa social/CadÚnico e pagamento preferencial. Ao salvar um novo cliente, abre-se o popup de agendamento de Instalação de Hidrômetro.</p>
-        <p><strong>2. Cadastro de Imóveis e Unidades:</strong> Vincule um cliente cadastrado pelo botão <em>Importar Dados do Cliente</em> ou preencha os dados do imóvel/UC. Ao salvar um novo imóvel/UC, abre-se automaticamente o agendamento de OS de Instalação de Hidrômetro.</p>
+        <p><strong>1. Cadastro de Clientes (👤 Clientes):</strong> Cadastre pessoas físicas e jurídicas. O popup pode abrir uma OS de instalação vinculada ao cliente enquanto o imóvel definitivo ainda será cadastrado.</p>
+        <p><strong>2. Cadastro de Imóveis e Unidades:</strong> Vincule o cliente e gere os identificadores do imóvel. Se já existir OS provisória de instalação para esse cliente, ela é transferida à matrícula definitiva, preservando protocolo e agenda; assim o sistema evita OS duplicada.</p>
         <p><strong>3. Relacionamento com Clientes:</strong> Solicitação de ligação de água/esgoto, alteração de titularidade, transferência de responsabilidade, religação, corte/suspensão, histórico de atendimento e consulta de débitos.</p>
-        <p><strong>4. Hidrômetro e Prévia de Fatura:</strong> Simule leituras, edite faixas (m³ e R$/m³) e imprima a prévia.</p>
-        <p><strong>5. Ordens de Serviço:</strong> Controle OS com agendamento de dia/horário, protocolo, materiais utilizados e impressão da Ficha Completa.</p>
+        <p><strong>4. Hidrômetro e Faturamento:</strong> Leituras e lançamento de débito ficam liberados apenas após a ligação estar ativa e ter hidrômetro instalado. A leitura inicial da OS concluída passa a ser a leitura anterior do imóvel.</p>
+        <p><strong>5. Ordens de Serviço:</strong> Controle agenda, protocolo, área responsável, equipe, materiais e execução. O tipo de serviço encaminha automaticamente a OS à fila local da área e equipe compatíveis; confirme a equipe atribuída antes do despacho operacional. Para concluir uma instalação, registre resultado, série do hidrômetro e leitura inicial; a conclusão ativa a ligação e a disponibiliza para leitura.</p>
+        <p><strong>Despacho local:</strong> A atribuição fica salva neste navegador. Como o sistema é um HTML único com armazenamento local, não envia e-mail/alertas externos nem sincroniza a OS com outros dispositivos.</p>
         `
       );
     }
@@ -5937,7 +6759,7 @@
       showModal(
         "Sobre o Sistema — SANESP - SISA v4.3",
         `
-        <p><strong>SANESP - SISA v4.3 (Sistema Integrado de Saneamento)</strong></p>
+        <p><strong>SANESP - SISA v5.7 (Sistema Integrado de Saneamento)</strong></p>
         <p>Módulo integrado de Relacionamento com Clientes, Cadastro de Clientes, Imóveis/UCs, Agendamento Automático de Instalação de Hidrômetro, Faturamento Simulado e Ordens de Serviço.</p>
         <p>Persistência local via <code>localStorage</code>, neste navegador e perfil. Não há sincronização nem controle multiusuário. Faça backups JSON frequentes.</p>
         `
@@ -5946,7 +6768,7 @@
 
     function exportJSON() {
       const payload = {
-        sistema: "SANESP - SISA v4.3",
+        sistema: "SANESP - SISA v5.7",
         exportadoEm: new Date().toISOString(),
         clientes: loadClientes(),
         ligacoes: loadRecords(),
@@ -5958,7 +6780,7 @@
       };
       downloadTextFile(
         JSON.stringify(payload, null, 2),
-        `sanesp_sisa_v43_backup_${todayIsoLocal()}.json`,
+        `sanesp_sisa_v56_backup_${todayIsoLocal()}.json`,
         "application/json;charset=utf-8;"
       );
       setStatus("Backup completo em JSON exportado com sucesso.");
@@ -5973,7 +6795,7 @@
 
     function validateBackup(parsed) {
       const arrays = ["clientes", "ligacoes", "ordensServico", "solicitacoes", "debitos", "alteracoes"];
-      if (!parsed || typeof parsed !== "object" || parsed.sistema !== "SANESP - SISA v4.3") return "O arquivo não identifica um backup do SISA.";
+      if (!parsed || typeof parsed !== "object" || !["SANESP - SISA v4.3", "SANESP - SISA v5.3", "SANESP - SISA v5.6", "SANESP - SISA v5.7"].includes(parsed.sistema)) return "O arquivo não identifica um backup compatível do SISA.";
       for (const key of arrays) if (!Array.isArray(parsed[key])) return `O backup não contém a lista obrigatória: ${key}.`;
       if (!parsed.tariffs || typeof parsed.tariffs !== "object" || Array.isArray(parsed.tariffs)) return "O backup não contém configurações tarifárias válidas.";
       const unique = (list, key, label) => {
@@ -5981,17 +6803,24 @@
         return vals.length === new Set(vals).size || `Há ${label} duplicado(s).`;
       };
       for (const r of parsed.ligacoes) {
-        if (!r || !r.matricula || !r.titular || !r.documento || !r.categoria) return "Há imóvel com campos obrigatórios ausentes.";
+        if (!r || !r.matricula || !r.codigoImovel || !r.unidadeConsumidora || !r.titular || !r.documento || !r.categoria || !r.situacao) return "Há imóvel com campos obrigatórios ausentes.";
         if (!isValidCpfCnpj(r.documento)) return `Documento inválido no imóvel ${r.matricula}.`;
       }
       for (const c of parsed.clientes) {
         if (!c || !c.idCliente || !c.nome || !isValidCpfCnpj(c.documento)) return "Há cliente com código, nome ou CPF/CNPJ inválido.";
       }
-      for (const [list, key, label] of [[parsed.ligacoes,"matricula","matrícula"],[parsed.ligacoes,"codigoImovel","código de imóvel"],[parsed.clientes,"idCliente","código de cliente"],[parsed.ordensServico,"numero","número de OS"]]) {
+      for (const [list, key, label] of [[parsed.ligacoes,"matricula","matrícula"],[parsed.ligacoes,"codigoImovel","código de imóvel"],[parsed.ligacoes,"unidadeConsumidora","UC"],[parsed.clientes,"idCliente","código de cliente"],[parsed.clientes,"documento","documento de cliente"],[parsed.ordensServico,"numero","número de OS"],[parsed.ordensServico,"protocolo","protocolo de OS"]]) {
         const result = unique(list, key, label);
         if (result !== true) return result;
       }
-      if (parsed.tariffs !== undefined && (!parsed.tariffs || typeof parsed.tariffs !== "object" || Array.isArray(parsed.tariffs))) return "As configurações tarifárias do backup são inválidas.";
+      for (const os of parsed.ordensServico) if (!os || !os.numero || !os.protocolo || !os.matricula || !os.tipo || !os.status) return "Há ordem de serviço com dados obrigatórios ausentes.";
+      for (const cat of Object.keys(DEFAULT_TARIFF_BRACKETS)) {
+        const rows = parsed.tariffs[cat];
+        if (!Array.isArray(rows) || !rows.length || rows.some((r) => !r || !Number.isFinite(Number(r.rate)) || Number(r.rate) < 0 || (r.limit !== null && r.limit !== undefined && (!Number.isFinite(Number(r.limit)) || Number(r.limit) <= 0)))) return `Faixas tarifárias inválidas na categoria ${cat}.`;
+        const limits = rows.filter((r) => r.limit !== null && r.limit !== undefined).map((r) => Number(r.limit));
+        if (rows[rows.length - 1].limit !== null && rows[rows.length - 1].limit !== undefined) return `A categoria ${cat} precisa terminar com uma faixa sem limite superior.`;
+        if (rows.slice(0, -1).some((r) => r.limit === null || r.limit === undefined) || limits.some((v, i) => i > 0 && v <= limits[i - 1])) return `Limites de faixa fora de ordem na categoria ${cat}.`;
+      }
       return "";
     }
 
@@ -6029,9 +6858,12 @@
               ])) throw new Error("Não foi possível confirmar a gravação do backup.");
             }
           } catch (writeError) {
+            const rollbackErrors = [];
             for (const key of keys) {
-              try { if (previous[key] === null) localStorage.removeItem(key); else localStorage.setItem(key, previous[key]); } catch (_) {}
+              try { if (previous[key] === null) localStorage.removeItem(key); else localStorage.setItem(key, previous[key]); }
+              catch (rollbackError) { rollbackErrors.push(key); }
             }
+            if (rollbackErrors.length) throw new Error(`${writeError.message} A restauração automática anterior também falhou para: ${rollbackErrors.join(", ")}. Não feche esta página; exporte o estado atual e verifique os dados.`);
             throw writeError;
           }
           TARIFF_BRACKETS = loadTariffBrackets();
@@ -6177,7 +7009,7 @@
       const backdrop = document.getElementById("modalBackdrop");
       backdrop.classList.add("open");
       const firstButton = footer.querySelector("button");
-      (firstButton || document.querySelector(".modal-box"))?.focus();
+      requestAnimationFrame(() => (firstButton || document.querySelector(".modal-box"))?.focus());
     }
 
     function closeModal() {
@@ -6192,8 +7024,16 @@
       }
       document.getElementById("modalBackdrop").classList.remove("open");
     }
+    document.addEventListener("keydown", (event) => {
+      const backdrop = document.getElementById("modalBackdrop");
+      if (!backdrop?.classList.contains("open") || event.key !== "Tab") return;
+      const focusable = [...backdrop.querySelectorAll("button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])")].filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable[focusable.length - 1].focus(); }
+      else if (!event.shiftKey && document.activeElement === focusable[focusable.length - 1]) { event.preventDefault(); focusable[0].focus(); }
+    });
 
-    function printHtmlContent(html, docTitle = "Impressão SISA v4.7 • Edição Local") {
+    function printHtmlContent(html, docTitle = "Impressão SISA v5.7 • Edição Local") {
       const container = document.getElementById("printFichaContainer");
       const prevTitle = document.title;
       container.innerHTML = html;
@@ -6282,8 +7122,7 @@
       resetOsForm();
       renderOsTable();
       loadMatriculaForReading();
-      renderTariffEditor();
-      updateClock();
+      renderTariffEditor();      updateClock();
       setInterval(updateClock, 1000);
     })();
   </script>
